@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MPIRegion &mdash; pyR2D2 0.4.1.dev82 documentation</title>
+  <title>MPIRegion &mdash; pyR2D2 0.4.1.dev83 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
+      <script src="../_static/documentation_options.js?v=b9b7076d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -101,8 +101,7 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyR2D2.</span></span><span class="sig-name descname"><span class="pre">MPIRegion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#MPIRegion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.MPIRegion" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_BaseRemapReader</span></code></p>
 <p>Class for 3D data at a selected MPI process</p>
-<section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p class="rubric">Usage</p>
 <p><code class="docutils literal notranslate"><span class="pre">d.qm.read(ixrt,</span> <span class="pre">n)</span></code> reads the <code class="docutils literal notranslate"><span class="pre">ixrt</span></code>-th remap region (x direction) at step <code class="docutils literal notranslate"><span class="pre">n</span></code>.
 Then use <code class="docutils literal notranslate"><span class="pre">d.qm.ro,</span> <span class="pre">d.qm.vx,</span> <span class="pre">...</span></code> (see Attributes).</p>
 <div class="admonition note">
@@ -117,87 +116,29 @@ x indices of the region read; x is the first axis).</p>
 <p class="admonition-title">Important</p>
 <p>pyR2D2.Data class can access this class as <code class="code docutils literal notranslate"><span class="pre">pyR2D2.Data.qm</span></code></p>
 </div>
+<p class="rubric">Notes</p>
+<p>The arrays are attributes (<code class="docutils literal notranslate"><span class="pre">d.qf.ro</span></code>), not items of a dictionary. An attribute that was not
+read is <code class="docutils literal notranslate"><span class="pre">None</span></code>. Velocity and magnetic field have no background, so they are total values.
+The same list in Japanese is in the R2D2plus manual (output_quantities).</p>
 <dl class="field-list simple">
-<dt class="field-odd">ivar ro<span class="colon">:</span></dt>
-<dd class="field-odd"><p>density perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code> [g cm^-3] (see Note)</p>
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ro</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – density perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code> [g cm^-3] (see Note)</p></li>
+<li><p><strong>vx</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – x velocity [cm s^-1]. x is the vertical (radial) direction.</p></li>
+<li><p><strong>vy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – y velocity [cm s^-1]</p></li>
+<li><p><strong>vz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – z velocity [cm s^-1]</p></li>
+<li><p><strong>bx</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – x (vertical) magnetic field [G]</p></li>
+<li><p><strong>by</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – y magnetic field [G]</p></li>
+<li><p><strong>bz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – z magnetic field [G]</p></li>
+<li><p><strong>se</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – specific entropy perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code> [erg g^-1 K^-1] (see Note)</p></li>
+<li><p><strong>ph</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – div B cleaning variable [G cm s^-1] (not in the zarr file; not written by default in the
+compressed format, then <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></li>
+<li><p><strong>pr</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – pressure perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code> [dyn cm^-2] (see Note; not in the zarr file)</p></li>
+<li><p><strong>te</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – temperature perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> [K] (see Note; not in the zarr file)</p></li>
+<li><p><strong>op</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).
+Zero in a run without the EOS table.</p></li>
+</ul>
 </dd>
-<dt class="field-even">vartype ro<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x velocity [cm s^-1]. x is the vertical (radial) direction.</p>
-</dd>
-<dt class="field-even">vartype vx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y velocity [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z velocity [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x (vertical) magnetic field [G]</p>
-</dd>
-<dt class="field-even">vartype bx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar by<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y magnetic field [G]</p>
-</dd>
-<dt class="field-even">vartype by<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z magnetic field [G]</p>
-</dd>
-<dt class="field-even">vartype bz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar se<span class="colon">:</span></dt>
-<dd class="field-odd"><p>specific entropy perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code> [erg g^-1 K^-1] (see Note)</p>
-</dd>
-<dt class="field-even">vartype se<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar ph<span class="colon">:</span></dt>
-<dd class="field-odd"><p>div B cleaning variable [G cm s^-1] (not in the zarr file; not written by default in the
-compressed format, then <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p>
-</dd>
-<dt class="field-even">vartype ph<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar pr<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pressure perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code> [dyn cm^-2] (see Note; not in the zarr file)</p>
-</dd>
-<dt class="field-even">vartype pr<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar te<span class="colon">:</span></dt>
-<dd class="field-odd"><p>temperature perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> [K] (see Note; not in the zarr file)</p>
-</dd>
-<dt class="field-even">vartype te<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar op<span class="colon">:</span></dt>
-<dd class="field-odd"><p>opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).
-Zero in a run without the EOS table.</p>
-</dd>
-<dt class="field-even">vartype op<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar The arrays are attributes (<code class="docutils literal notranslate"><span class="pre">d.qf.ro</span></code>), not items of a dictionary. An attribute that was not<span class="colon">:</span></dt>
-<dd class="field-odd"><p></p></dd>
-<dt class="field-even">ivar read is <code class="docutils literal notranslate"><span class="pre">None</span></code>. Velocity and magnetic field have no background, so they are total values.<span class="colon">:</span></dt>
-<dd class="field-even"><p></p></dd>
-<dt class="field-odd">ivar The same list in Japanese is in the R2D2plus manual (output_quantities).<span class="colon">:</span></dt>
-<dd class="field-odd"><p></p></dd>
 </dl>
 <p class="rubric">Methods Summary</p>
 <table class="autosummary longtable docutils align-default">
@@ -237,7 +178,6 @@ The data are stored as attributes: <code class="docutils literal notranslate"><s
 </dl>
 </dd></dl>
 
-</section>
 </dd></dl>
 
 </section>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OnTheFly &mdash; pyR2D2 0.4.1.dev82 documentation</title>
+  <title>OnTheFly &mdash; pyR2D2 0.4.1.dev83 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
+      <script src="../_static/documentation_options.js?v=b9b7076d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -102,8 +102,7 @@
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_BaseReader</span></code></p>
 <p>Class for on-the-fly analysis data
 Mean, RMS, and correlation are done in longitudinal or z directions.</p>
-<section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p class="rubric">Usage</p>
 <p><code class="docutils literal notranslate"><span class="pre">d.vc.read(n)</span></code> reads all on-the-fly diagnostics at step <code class="docutils literal notranslate"><span class="pre">n</span></code> (the number <code class="docutils literal notranslate"><span class="pre">nd_vl</span></code>).
 Then use e.g. <code class="docutils literal notranslate"><span class="pre">d.vc.rom,</span> <span class="pre">d.vc.sem,</span> <span class="pre">d.vc.serms</span></code> (means/RMS vs height) and
 <code class="docutils literal notranslate"><span class="pre">d.vc.se_xz,</span> <span class="pre">d.vc.bx_xy</span></code> (2D cuts). <code class="docutils literal notranslate"><span class="pre">read</span></code> also reads <code class="docutils literal notranslate"><span class="pre">d.vc.etm</span></code>
@@ -124,833 +123,147 @@ EM から AIA・XRT の強度を作るのは <a class="reference internal" href=
 <p>pyR2D2.Data class can access this class as <code class="code docutils literal notranslate"><span class="pre">pyR2D2.Data.vc</span></code></p>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">ivar su<span class="colon">:</span></dt>
-<dd class="field-odd"><p>number of cells of upflows (vertical velocity &gt; 0)</p>
-</dd>
-<dt class="field-even">vartype su<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar sd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>number of the other cells (downflows)</p>
-</dd>
-<dt class="field-even">vartype sd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rom<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean density perturbation [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype rom<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean vx (vertical velocity) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean vy [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean vz [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean momentum &lt;ro*vx&gt; (ro is the total density) [g cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype rxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean momentum &lt;ro*vy&gt; (ro is the total density) [g cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype rym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean momentum &lt;ro*vz&gt; (ro is the total density) [g cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype rzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean bx (vertical magnetic field) [G]</p>
-</dd>
-<dt class="field-even">vartype bxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean by [G]</p>
-</dd>
-<dt class="field-even">vartype bym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean bz [G]</p>
-</dd>
-<dt class="field-even">vartype bzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar sem<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean specific entropy perturbation [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype sem<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar tem<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean temperature perturbation [K]</p>
-</dd>
-<dt class="field-even">vartype tem<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar prm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean pressure perturbation [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype prm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar enm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean perturbation of internal energy / unit mass [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype enm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar opm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean opacity kappa (total) [cm^2 g^-1]</p>
-</dd>
-<dt class="field-even">vartype opm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar tum<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean optical depth (total, dimensionless; 1e10 without radiative transfer)</p>
-</dd>
-<dt class="field-even">vartype tum<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar wxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean x vorticity &lt;(curl v)_x&gt; [s^-1]</p>
-</dd>
-<dt class="field-even">vartype wxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar wym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean y vorticity &lt;(curl v)_y&gt; [s^-1]</p>
-</dd>
-<dt class="field-even">vartype wym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar wzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean z vorticity &lt;(curl v)_z&gt; [s^-1]</p>
-</dd>
-<dt class="field-even">vartype wzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar cxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean &lt;(curl B)_x&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p>
-</dd>
-<dt class="field-even">vartype cxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar cym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean &lt;(curl B)_y&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p>
-</dd>
-<dt class="field-even">vartype cym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar czm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean &lt;(curl B)_z&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p>
-</dd>
-<dt class="field-even">vartype czm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar hkm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean kinetic helicity &lt;v.(curl v)&gt; [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype hkm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar hcm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean current helicity &lt;B.(curl B)&gt; [G^2 cm^-1]</p>
-</dd>
-<dt class="field-even">vartype hcm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar wdm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>generation of magnetic energy by stretching, &lt;B.[(B.grad)v]&gt;/4pi [erg cm^-3 s^-1]</p>
-</dd>
-<dt class="field-even">vartype wdm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar wcm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>generation of magnetic energy by compression, &lt;-B^2 (div v)&gt;/4pi [erg cm^-3 s^-1]</p>
-</dd>
-<dt class="field-even">vartype wcm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar ekm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean kinetic energy &lt;ro v^2/2&gt; (ro is the total density) [erg cm^-3]</p>
-</dd>
-<dt class="field-even">vartype ekm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar emm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean magnetic energy &lt;B^2/8pi&gt; [erg cm^-3]</p>
-</dd>
-<dt class="field-even">vartype emm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rorms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of density perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype rorms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vx (vertical velocity): standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vxrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vyrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vy: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vyrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vz: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vzrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bx (vertical magnetic field): standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p>
-</dd>
-<dt class="field-even">vartype bxrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar byrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of by: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p>
-</dd>
-<dt class="field-even">vartype byrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bzrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bz: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p>
-</dd>
-<dt class="field-even">vartype bzrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar serms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of specific entropy perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype serms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar terms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of temperature perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [K]</p>
-</dd>
-<dt class="field-even">vartype terms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar prrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of pressure perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype prrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar enrms<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of perturbation of internal energy / unit mass: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype enrms<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rormsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of density perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype rormsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vx (vertical velocity) of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vxrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vyrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vy of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vyrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vz of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vzrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bx (vertical magnetic field) of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p>
-</dd>
-<dt class="field-even">vartype bxrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar byrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of by of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p>
-</dd>
-<dt class="field-even">vartype byrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bzrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bz of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p>
-</dd>
-<dt class="field-even">vartype bzrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar sermsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of specific entropy perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype sermsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar termsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of temperature perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [K]</p>
-</dd>
-<dt class="field-even">vartype termsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar prrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of pressure perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype prrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar enrmsu<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of perturbation of internal energy / unit mass of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype enrmsu<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar rormsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of density perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype rormsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vx (vertical velocity) of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vxrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vyrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vy of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vyrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of vz of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vzrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bx (vertical magnetic field) of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p>
-</dd>
-<dt class="field-even">vartype bxrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar byrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of by of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p>
-</dd>
-<dt class="field-even">vartype byrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bzrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of bz of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p>
-</dd>
-<dt class="field-even">vartype bzrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar sermsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of specific entropy perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype sermsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar termsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of temperature perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [K]</p>
-</dd>
-<dt class="field-even">vartype termsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar prrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of pressure perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype prrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar enrmsd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>rms of perturbation of internal energy / unit mass of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype enrmsd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’vy’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p>
-</dd>
-<dt class="field-even">vartype vxyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’vz’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p>
-</dd>
-<dt class="field-even">vartype vxzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vyzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’vz’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p>
-</dd>
-<dt class="field-even">vartype vyzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;bx’by’&gt; (not normalized) [G^2]</p>
-</dd>
-<dt class="field-even">vartype bxyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bxzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;bx’bz’&gt; (not normalized) [G^2]</p>
-</dd>
-<dt class="field-even">vartype bxzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar byzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;by’bz’&gt; (not normalized) [G^2]</p>
-</dd>
-<dt class="field-even">vartype byzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxbxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’bx’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vxbxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxbyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’by’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vxbyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxbzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’bz’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vxbzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vybxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’bx’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vybxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vybyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’by’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vybyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vybzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’bz’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vybzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzbxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’bx’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vzbxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzbyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’by’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vzbyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzbzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’bz’&gt; (not normalized) [cm s^-1 G]</p>
-</dd>
-<dt class="field-even">vartype vzbzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxwxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vxwxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxwyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vxwyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vxwzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vx’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vxwzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vywxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vywxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vywyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vywyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vywzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vy’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vywzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzwxco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vzwxco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzwyco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vzwyco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vzwzco<span class="colon">:</span></dt>
-<dd class="field-odd"><p>covariance &lt;vz’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p>
-</dd>
-<dt class="field-even">vartype vzwzco<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar ro_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of density perturbation at the center of the second horizontal axis (kc), (ix, jx) [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype ro_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vx_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vx (vertical velocity) at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vx_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vy_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vy at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vy_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vz_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vz at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vz_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bx_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of bx (vertical magnetic field) at the center of the second horizontal axis (kc), (ix, jx) [G]</p>
-</dd>
-<dt class="field-even">vartype bx_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar by_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of by at the center of the second horizontal axis (kc), (ix, jx) [G]</p>
-</dd>
-<dt class="field-even">vartype by_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bz_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of bz at the center of the second horizontal axis (kc), (ix, jx) [G]</p>
-</dd>
-<dt class="field-even">vartype bz_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar se_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of specific entropy perturbation at the center of the second horizontal axis (kc), (ix, jx) [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype se_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar pr_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of pressure perturbation at the center of the second horizontal axis (kc), (ix, jx) [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype pr_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar te_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of temperature perturbation at the center of the second horizontal axis (kc), (ix, jx) [K]</p>
-</dd>
-<dt class="field-even">vartype te_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar tu_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of optical depth (total) at the center of the second horizontal axis (kc), (ix, jx) [dimensionless]</p>
-</dd>
-<dt class="field-even">vartype tu_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar en_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of perturbation of internal energy / unit mass at the center of the second horizontal axis (kc), (ix, jx) [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype en_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar op_xy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of opacity kappa (total) at the center of the second horizontal axis (kc), (ix, jx) [cm^2 g^-1]</p>
-</dd>
-<dt class="field-even">vartype op_xy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar ro_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of density perturbation at the center of the first horizontal axis (jc), (ix, kx) [g cm^-3]</p>
-</dd>
-<dt class="field-even">vartype ro_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vx_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vx (vertical velocity) at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vx_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vy_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vy at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vy_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar vz_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of vz at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p>
-</dd>
-<dt class="field-even">vartype vz_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bx_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of bx (vertical magnetic field) at the center of the first horizontal axis (jc), (ix, kx) [G]</p>
-</dd>
-<dt class="field-even">vartype bx_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar by_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of by at the center of the first horizontal axis (jc), (ix, kx) [G]</p>
-</dd>
-<dt class="field-even">vartype by_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar bz_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of bz at the center of the first horizontal axis (jc), (ix, kx) [G]</p>
-</dd>
-<dt class="field-even">vartype bz_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar se_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of specific entropy perturbation at the center of the first horizontal axis (jc), (ix, kx) [erg g^-1 K^-1]</p>
-</dd>
-<dt class="field-even">vartype se_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar pr_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of pressure perturbation at the center of the first horizontal axis (jc), (ix, kx) [dyn cm^-2]</p>
-</dd>
-<dt class="field-even">vartype pr_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar te_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of temperature perturbation at the center of the first horizontal axis (jc), (ix, kx) [K]</p>
-</dd>
-<dt class="field-even">vartype te_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar tu_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of optical depth (total) at the center of the first horizontal axis (jc), (ix, kx) [dimensionless]</p>
-</dd>
-<dt class="field-even">vartype tu_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar en_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of perturbation of internal energy / unit mass at the center of the first horizontal axis (jc), (ix, kx) [erg g^-1]</p>
-</dd>
-<dt class="field-even">vartype en_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar op_xz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>instantaneous cut (not a mean) of opacity kappa (total) at the center of the first horizontal axis (jc), (ix, kx) [cm^2 g^-1]</p>
-</dd>
-<dt class="field-even">vartype op_xz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fe<span class="colon">:</span></dt>
-<dd class="field-odd"><p>linearized enthalpy flux &lt;(e1 + p1/ro0 - p0 ro1/ro_tot^2) m&gt;, m = ro_tot vx - &lt;ro_tot vx&gt;; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype fe<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fd<span class="colon">:</span></dt>
-<dd class="field-odd"><p>nonlinear enthalpy flux &lt;(e1 + p_tot/ro_tot) m&gt; (despite the name, not a conductive flux; use fd, not fe, in the sum of fluxes); at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype fd<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fk<span class="colon">:</span></dt>
-<dd class="field-odd"><p>kinetic energy flux &lt;v^2/2 m&gt;; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype fk<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>vertical Poynting flux &lt;vx Bh^2 - Bx (vh.Bh)&gt;/4pi; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p>
-</dd>
-<dt class="field-even">vartype fm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fr<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean vertical radiative flux plus the background radiative flux d.p.fa (fa is not added where the radiation is solved); at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]; in spherical geometry it is r^2 F [erg s^-1]</p>
-</dd>
-<dt class="field-even">vartype fr<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvxl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vx</p>
-</dd>
-<dt class="field-even">vartype fvxl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvyl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vy</p>
-</dd>
-<dt class="field-even">vartype fvyl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvzl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vz</p>
-</dd>
-<dt class="field-even">vartype fvzl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbxl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of bx</p>
-</dd>
-<dt class="field-even">vartype fbxl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbyl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of by</p>
-</dd>
-<dt class="field-even">vartype fbyl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbzl<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of bz</p>
-</dd>
-<dt class="field-even">vartype fbzl<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fsel<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of entropy</p>
-</dd>
-<dt class="field-even">vartype fsel<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vx with m = 0</p>
-</dd>
-<dt class="field-even">vartype fvxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vy with m = 0</p>
-</dd>
-<dt class="field-even">vartype fvym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fvzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of vz with m = 0</p>
-</dd>
-<dt class="field-even">vartype fvzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbxm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of bx with m = 0</p>
-</dd>
-<dt class="field-even">vartype fbxm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbym<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of by with m = 0</p>
-</dd>
-<dt class="field-even">vartype fbym<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fbzm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of bz with m = 0</p>
-</dd>
-<dt class="field-even">vartype fbzm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar fsem<span class="colon">:</span></dt>
-<dd class="field-odd"><p>SH expansion of entropy with m = 0</p>
-</dd>
-<dt class="field-even">vartype fsem<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar etm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>mean internal energy density &lt;ro_tot*e_tot&gt; [erg cm^-3] (R2D2plus only, vl_et.dac; None for Fortran runs)</p>
-</dd>
-<dt class="field-even">vartype etm<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar hist_te<span class="colon">:</span></dt>
-<dd class="field-odd"><p>area fraction per log10 T bin at each height, (ix, 100), bins hist_logte_edges (R2D2plus vl_layout 2 only, DEC-671)</p>
-</dd>
-<dt class="field-even">vartype hist_te<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar hist_ro<span class="colon">:</span></dt>
-<dd class="field-odd"><p>area fraction per log10(rho/rho0) bin at each height, (ix, 80), bins hist_logro_edges (R2D2plus vl_layout 2 only, DEC-671)</p>
-</dd>
-<dt class="field-even">vartype hist_ro<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar em_x<span class="colon">:</span></dt>
-<dd class="field-odd"><p>emission measure per log10 T bin [cm^-5] along vertical lines of sight, (jx, kx, 60), bins dem_logte_edges (R2D2plus vl_layout 2 only, DEC-671)</p>
-</dd>
-<dt class="field-even">vartype em_x<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar em_y<span class="colon">:</span></dt>
-<dd class="field-odd"><p>emission measure per log10 T bin [cm^-5] along y lines of sight, (ix, kx, 60) (R2D2plus vl_layout 2 only, DEC-671)</p>
-</dd>
-<dt class="field-even">vartype em_y<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
-</dd>
-<dt class="field-odd">ivar em_z<span class="colon">:</span></dt>
-<dd class="field-odd"><p>emission measure per log10 T bin [cm^-5] along z lines of sight, (ix, jx, 60) (R2D2plus vl_layout 2 only, DEC-671)</p>
-</dd>
-<dt class="field-even">vartype em_z<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float32</p>
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>su</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – number of cells of upflows (vertical velocity &gt; 0)</p></li>
+<li><p><strong>sd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – number of the other cells (downflows)</p></li>
+<li><p><strong>rom</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean density perturbation [g cm^-3]</p></li>
+<li><p><strong>vxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean vx (vertical velocity) [cm s^-1]</p></li>
+<li><p><strong>vym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean vy [cm s^-1]</p></li>
+<li><p><strong>vzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean vz [cm s^-1]</p></li>
+<li><p><strong>rxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean momentum &lt;ro*vx&gt; (ro is the total density) [g cm^-2 s^-1]</p></li>
+<li><p><strong>rym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean momentum &lt;ro*vy&gt; (ro is the total density) [g cm^-2 s^-1]</p></li>
+<li><p><strong>rzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean momentum &lt;ro*vz&gt; (ro is the total density) [g cm^-2 s^-1]</p></li>
+<li><p><strong>bxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean bx (vertical magnetic field) [G]</p></li>
+<li><p><strong>bym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean by [G]</p></li>
+<li><p><strong>bzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean bz [G]</p></li>
+<li><p><strong>sem</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean specific entropy perturbation [erg g^-1 K^-1]</p></li>
+<li><p><strong>tem</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean temperature perturbation [K]</p></li>
+<li><p><strong>prm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean pressure perturbation [dyn cm^-2]</p></li>
+<li><p><strong>enm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean perturbation of internal energy / unit mass [erg g^-1]</p></li>
+<li><p><strong>opm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean opacity kappa (total) [cm^2 g^-1]</p></li>
+<li><p><strong>tum</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean optical depth (total, dimensionless; 1e10 without radiative transfer)</p></li>
+<li><p><strong>wxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean x vorticity &lt;(curl v)_x&gt; [s^-1]</p></li>
+<li><p><strong>wym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean y vorticity &lt;(curl v)_y&gt; [s^-1]</p></li>
+<li><p><strong>wzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean z vorticity &lt;(curl v)_z&gt; [s^-1]</p></li>
+<li><p><strong>cxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean &lt;(curl B)_x&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p></li>
+<li><p><strong>cym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean &lt;(curl B)_y&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p></li>
+<li><p><strong>czm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean &lt;(curl B)_z&gt; without the factor c/4pi [G cm^-1 in Cartesian; in spherical geometry the horizontal derivatives have no 1/r, 1/(r sin(theta)), as in the Fortran R2D2]</p></li>
+<li><p><strong>hkm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean kinetic helicity &lt;v.(curl v)&gt; [cm s^-2]</p></li>
+<li><p><strong>hcm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean current helicity &lt;B.(curl B)&gt; [G^2 cm^-1]</p></li>
+<li><p><strong>wdm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – generation of magnetic energy by stretching, &lt;B.[(B.grad)v]&gt;/4pi [erg cm^-3 s^-1]</p></li>
+<li><p><strong>wcm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – generation of magnetic energy by compression, &lt;-B^2 (div v)&gt;/4pi [erg cm^-3 s^-1]</p></li>
+<li><p><strong>ekm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean kinetic energy &lt;ro v^2/2&gt; (ro is the total density) [erg cm^-3]</p></li>
+<li><p><strong>emm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean magnetic energy &lt;B^2/8pi&gt; [erg cm^-3]</p></li>
+<li><p><strong>rorms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of density perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [g cm^-3]</p></li>
+<li><p><strong>vxrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vx (vertical velocity): standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p></li>
+<li><p><strong>vyrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vy: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p></li>
+<li><p><strong>vzrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vz: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [cm s^-1]</p></li>
+<li><p><strong>bxrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bx (vertical magnetic field): standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p></li>
+<li><p><strong>byrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of by: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p></li>
+<li><p><strong>bzrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bz: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [G]</p></li>
+<li><p><strong>serms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of specific entropy perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [erg g^-1 K^-1]</p></li>
+<li><p><strong>terms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of temperature perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [K]</p></li>
+<li><p><strong>prrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of pressure perturbation: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [dyn cm^-2]</p></li>
+<li><p><strong>enrms</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of perturbation of internal energy / unit mass: standard deviation around the mean, sqrt(&lt;(q - &lt;q&gt;)^2&gt;) [erg g^-1]</p></li>
+<li><p><strong>rormsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of density perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [g cm^-3]</p></li>
+<li><p><strong>vxrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vx (vertical velocity) of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p></li>
+<li><p><strong>vyrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vy of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p></li>
+<li><p><strong>vzrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vz of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [cm s^-1]</p></li>
+<li><p><strong>bxrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bx (vertical magnetic field) of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p></li>
+<li><p><strong>byrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of by of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p></li>
+<li><p><strong>bzrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bz of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [G]</p></li>
+<li><p><strong>sermsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of specific entropy perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [erg g^-1 K^-1]</p></li>
+<li><p><strong>termsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of temperature perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [K]</p></li>
+<li><p><strong>prrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of pressure perturbation of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [dyn cm^-2]</p></li>
+<li><p><strong>enrmsu</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of perturbation of internal energy / unit mass of upflows: (q - &lt;q&gt;)^2 summed over the upflow cells and divided by su; &lt;q&gt; is the mean of all cells, not of the upflows [erg g^-1]</p></li>
+<li><p><strong>rormsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of density perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [g cm^-3]</p></li>
+<li><p><strong>vxrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vx (vertical velocity) of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p></li>
+<li><p><strong>vyrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vy of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p></li>
+<li><p><strong>vzrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of vz of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [cm s^-1]</p></li>
+<li><p><strong>bxrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bx (vertical magnetic field) of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p></li>
+<li><p><strong>byrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of by of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p></li>
+<li><p><strong>bzrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of bz of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [G]</p></li>
+<li><p><strong>sermsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of specific entropy perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [erg g^-1 K^-1]</p></li>
+<li><p><strong>termsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of temperature perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [K]</p></li>
+<li><p><strong>prrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of pressure perturbation of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [dyn cm^-2]</p></li>
+<li><p><strong>enrmsd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – rms of perturbation of internal energy / unit mass of downflows: summed over the downflow cells and divided by sd; &lt;q&gt; is the mean of all cells [erg g^-1]</p></li>
+<li><p><strong>vxyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’vy’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p></li>
+<li><p><strong>vxzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’vz’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p></li>
+<li><p><strong>vyzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’vz’&gt; (not normalized; q’ = q - &lt;q&gt;) [cm^2 s^-2]</p></li>
+<li><p><strong>bxyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;bx’by’&gt; (not normalized) [G^2]</p></li>
+<li><p><strong>bxzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;bx’bz’&gt; (not normalized) [G^2]</p></li>
+<li><p><strong>byzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;by’bz’&gt; (not normalized) [G^2]</p></li>
+<li><p><strong>vxbxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’bx’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vxbyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’by’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vxbzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’bz’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vybxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’bx’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vybyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’by’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vybzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’bz’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vzbxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’bx’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vzbyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’by’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vzbzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’bz’&gt; (not normalized) [cm s^-1 G]</p></li>
+<li><p><strong>vxwxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vxwyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vxwzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vx’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vywxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vywyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vywzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vy’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vzwxco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’wx’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vzwyco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’wy’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>vzwzco</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – covariance &lt;vz’wz’&gt;, w = curl v (not normalized) [cm s^-2]</p></li>
+<li><p><strong>ro_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of density perturbation at the center of the second horizontal axis (kc), (ix, jx) [g cm^-3]</p></li>
+<li><p><strong>vx_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vx (vertical velocity) at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p></li>
+<li><p><strong>vy_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vy at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p></li>
+<li><p><strong>vz_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vz at the center of the second horizontal axis (kc), (ix, jx) [cm s^-1]</p></li>
+<li><p><strong>bx_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of bx (vertical magnetic field) at the center of the second horizontal axis (kc), (ix, jx) [G]</p></li>
+<li><p><strong>by_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of by at the center of the second horizontal axis (kc), (ix, jx) [G]</p></li>
+<li><p><strong>bz_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of bz at the center of the second horizontal axis (kc), (ix, jx) [G]</p></li>
+<li><p><strong>se_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of specific entropy perturbation at the center of the second horizontal axis (kc), (ix, jx) [erg g^-1 K^-1]</p></li>
+<li><p><strong>pr_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of pressure perturbation at the center of the second horizontal axis (kc), (ix, jx) [dyn cm^-2]</p></li>
+<li><p><strong>te_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of temperature perturbation at the center of the second horizontal axis (kc), (ix, jx) [K]</p></li>
+<li><p><strong>tu_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of optical depth (total) at the center of the second horizontal axis (kc), (ix, jx) [dimensionless]</p></li>
+<li><p><strong>en_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of perturbation of internal energy / unit mass at the center of the second horizontal axis (kc), (ix, jx) [erg g^-1]</p></li>
+<li><p><strong>op_xy</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of opacity kappa (total) at the center of the second horizontal axis (kc), (ix, jx) [cm^2 g^-1]</p></li>
+<li><p><strong>ro_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of density perturbation at the center of the first horizontal axis (jc), (ix, kx) [g cm^-3]</p></li>
+<li><p><strong>vx_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vx (vertical velocity) at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p></li>
+<li><p><strong>vy_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vy at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p></li>
+<li><p><strong>vz_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of vz at the center of the first horizontal axis (jc), (ix, kx) [cm s^-1]</p></li>
+<li><p><strong>bx_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of bx (vertical magnetic field) at the center of the first horizontal axis (jc), (ix, kx) [G]</p></li>
+<li><p><strong>by_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of by at the center of the first horizontal axis (jc), (ix, kx) [G]</p></li>
+<li><p><strong>bz_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of bz at the center of the first horizontal axis (jc), (ix, kx) [G]</p></li>
+<li><p><strong>se_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of specific entropy perturbation at the center of the first horizontal axis (jc), (ix, kx) [erg g^-1 K^-1]</p></li>
+<li><p><strong>pr_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of pressure perturbation at the center of the first horizontal axis (jc), (ix, kx) [dyn cm^-2]</p></li>
+<li><p><strong>te_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of temperature perturbation at the center of the first horizontal axis (jc), (ix, kx) [K]</p></li>
+<li><p><strong>tu_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of optical depth (total) at the center of the first horizontal axis (jc), (ix, kx) [dimensionless]</p></li>
+<li><p><strong>en_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of perturbation of internal energy / unit mass at the center of the first horizontal axis (jc), (ix, kx) [erg g^-1]</p></li>
+<li><p><strong>op_xz</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – instantaneous cut (not a mean) of opacity kappa (total) at the center of the first horizontal axis (jc), (ix, kx) [cm^2 g^-1]</p></li>
+<li><p><strong>fe</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – linearized enthalpy flux &lt;(e1 + p1/ro0 - p0 ro1/ro_tot^2) m&gt;, m = ro_tot vx - &lt;ro_tot vx&gt;; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p></li>
+<li><p><strong>fd</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – nonlinear enthalpy flux &lt;(e1 + p_tot/ro_tot) m&gt; (despite the name, not a conductive flux; use fd, not fe, in the sum of fluxes); at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p></li>
+<li><p><strong>fk</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – kinetic energy flux &lt;v^2/2 m&gt;; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p></li>
+<li><p><strong>fm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – vertical Poynting flux &lt;vx Bh^2 - Bx (vh.Bh)&gt;/4pi; at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]</p></li>
+<li><p><strong>fr</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean vertical radiative flux plus the background radiative flux d.p.fa (fa is not added where the radiation is solved); at the vertical cell faces (ix + 1 in x), positive upward [erg cm^-2 s^-1]; in spherical geometry it is r^2 F [erg s^-1]</p></li>
+<li><p><strong>fvxl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vx</p></li>
+<li><p><strong>fvyl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vy</p></li>
+<li><p><strong>fvzl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vz</p></li>
+<li><p><strong>fbxl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of bx</p></li>
+<li><p><strong>fbyl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of by</p></li>
+<li><p><strong>fbzl</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of bz</p></li>
+<li><p><strong>fsel</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of entropy</p></li>
+<li><p><strong>fvxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vx with m = 0</p></li>
+<li><p><strong>fvym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vy with m = 0</p></li>
+<li><p><strong>fvzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of vz with m = 0</p></li>
+<li><p><strong>fbxm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of bx with m = 0</p></li>
+<li><p><strong>fbym</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of by with m = 0</p></li>
+<li><p><strong>fbzm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of bz with m = 0</p></li>
+<li><p><strong>fsem</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – SH expansion of entropy with m = 0</p></li>
+<li><p><strong>etm</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – mean internal energy density &lt;ro_tot*e_tot&gt; [erg cm^-3] (R2D2plus only, vl_et.dac; None for Fortran runs)</p></li>
+<li><p><strong>hist_te</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – area fraction per log10 T bin at each height, (ix, 100), bins hist_logte_edges (R2D2plus vl_layout 2 only, DEC-671)</p></li>
+<li><p><strong>hist_ro</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – area fraction per log10(rho/rho0) bin at each height, (ix, 80), bins hist_logro_edges (R2D2plus vl_layout 2 only, DEC-671)</p></li>
+<li><p><strong>em_x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – emission measure per log10 T bin [cm^-5] along vertical lines of sight, (jx, kx, 60), bins dem_logte_edges (R2D2plus vl_layout 2 only, DEC-671)</p></li>
+<li><p><strong>em_y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – emission measure per log10 T bin [cm^-5] along y lines of sight, (ix, kx, 60) (R2D2plus vl_layout 2 only, DEC-671)</p></li>
+<li><p><strong>em_z</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><em>float32</em>) – emission measure per log10 T bin [cm^-5] along z lines of sight, (ix, jx, 60) (R2D2plus vl_layout 2 only, DEC-671)</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Methods Summary</p>
@@ -981,7 +294,6 @@ The data are stored as attributes: <code class="docutils literal notranslate"><s
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#OnTheFly.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.OnTheFly.__init__" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
-</section>
 </dd></dl>
 
 </section>

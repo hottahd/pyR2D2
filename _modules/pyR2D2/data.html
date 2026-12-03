@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyR2D2.data &mdash; pyR2D2 0.4.1.dev82 documentation</title>
+  <title>pyR2D2.data &mdash; pyR2D2 0.4.1.dev83 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=1dcf8374"></script>
+      <script src="../../_static/documentation_options.js?v=b9b7076d"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/js/theme.js"></script>
@@ -104,6 +104,18 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class for managing R2D2 data</span>
 
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    ``help(d.qt)`` (or ``d.qt?`` in IPython) shows how to read and which variables appear.</span>
+
+<span class="sd">    **Output format.**</span>
+<span class="sd">    The format is detected automatically: when ``&lt;datadir&gt;/param/format.toml`` says</span>
+<span class="sd">    ``format = "compressed"`` (R2D2plus DEC-576) the readers below read the new files</span>
+<span class="sd">    with the same arguments, attribute names and array shapes, and compute ``pr``,</span>
+<span class="sd">    ``te``, ``op`` from ``ro``, ``se`` with ``param/eos_table.tbl`` (not stored in that</span>
+<span class="sd">    format). ``d.p.output_format`` is ``"legacy"`` or ``"compressed"``.</span>
+<span class="sd">    See :py:mod:`pyR2D2.data_io.compressed`.</span>
+
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    p : pyR2D2.Parameters</span>
@@ -144,9 +156,10 @@
 <span class="sd">        ``d.q2.read(n)`` -&gt; ``d.q2.ro, d.q2.tu, ...``</span>
 <span class="sd">    ms : pyR2D2.ModelS</span>
 <span class="sd">        Model S based stratification.  ``d.ms.read()``</span>
-<span class="sd">    qp, qa : pyR2D2.Previous, pyR2D2.After</span>
-<span class="sd">        Checkpoint before / after step n.</span>
-<span class="sd">        ``d.qp.read(n, n_prev)``, ``d.qa.read(n, n_aftr)``</span>
+<span class="sd">    qp : pyR2D2.Previous</span>
+<span class="sd">        Raw state just before step n (prev).  ``d.qp.read(n, n_prev)``</span>
+<span class="sd">    qa : pyR2D2.After</span>
+<span class="sd">        Raw state just after step n (aftr).  ``d.qa.read(n, n_aftr)``</span>
 <span class="sd">    time : float</span>
 <span class="sd">        Time at a selected step. See :meth:`pyR2D2.Data.time_read`</span>
 <span class="sd">    qc : numpy.ndarray, float</span>
@@ -154,17 +167,6 @@
 <span class="sd">    sync : pyR2D2.Sync</span>
 <span class="sd">    eos : pyR2D2.cpp_util.EOS</span>
 <span class="sd">    yinyang : pyR2D2.cpp_util.YinYang</span>
-
-<span class="sd">    ``help(d.qt)`` (or ``d.qt?`` in IPython) shows how to read and which variables appear.</span>
-
-<span class="sd">    Output format</span>
-<span class="sd">    -------------</span>
-<span class="sd">    The format is detected automatically: when ``&lt;datadir&gt;/param/format.toml`` says</span>
-<span class="sd">    ``format = "compressed"`` (R2D2plus DEC-576) the readers above read the new files</span>
-<span class="sd">    with the same arguments, attribute names and array shapes, and compute ``pr``,</span>
-<span class="sd">    ``te``, ``op`` from ``ro``, ``se`` with ``param/eos_table.tbl`` (not stored in that</span>
-<span class="sd">    format). ``d.p.output_format`` is ``"legacy"`` or ``"compressed"``.</span>
-<span class="sd">    See :py:mod:`pyR2D2.data_io.compressed`.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="Data.__init__">

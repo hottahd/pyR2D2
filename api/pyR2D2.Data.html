@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data &mdash; pyR2D2 0.4.1.dev82 documentation</title>
+  <title>Data &mdash; pyR2D2 0.4.1.dev83 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
+      <script src="../_static/documentation_options.js?v=b9b7076d"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -101,6 +101,15 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyR2D2.</span></span><span class="sig-name descname"><span class="pre">Data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">datadir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">self_old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data.html#Data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.Data" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Class for managing R2D2 data</p>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">help(d.qt)</span></code> (or <code class="docutils literal notranslate"><span class="pre">d.qt?</span></code> in IPython) shows how to read and which variables appear.</p>
+<p><strong>Output format.</strong>
+The format is detected automatically: when <code class="docutils literal notranslate"><span class="pre">&lt;datadir&gt;/param/format.toml</span></code> says
+<code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">=</span> <span class="pre">&quot;compressed&quot;</span></code> (R2D2plus DEC-576) the readers below read the new files
+with the same arguments, attribute names and array shapes, and compute <code class="docutils literal notranslate"><span class="pre">pr</span></code>,
+<code class="docutils literal notranslate"><span class="pre">te</span></code>, <code class="docutils literal notranslate"><span class="pre">op</span></code> from <code class="docutils literal notranslate"><span class="pre">ro</span></code>, <code class="docutils literal notranslate"><span class="pre">se</span></code> with <code class="docutils literal notranslate"><span class="pre">param/eos_table.tbl</span></code> (not stored in that
+format). <code class="docutils literal notranslate"><span class="pre">d.p.output_format</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;legacy&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;compressed&quot;</span></code>.
+See <code class="xref py py-mod docutils literal notranslate"><span class="pre">pyR2D2.data_io.compressed</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -131,25 +140,16 @@ is <code class="docutils literal notranslate"><span class="pre">rt</span></code>
 <li><p><strong>q2</strong> (<a class="reference internal" href="pyR2D2.TwoDimension.html#pyR2D2.TwoDimension" title="pyR2D2.TwoDimension"><em>pyR2D2.TwoDimension</em></a>) – Full data of a 2D run (2D runs only).
 <code class="docutils literal notranslate"><span class="pre">d.q2.read(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.q2.ro,</span> <span class="pre">d.q2.tu,</span> <span class="pre">...</span></code></p></li>
 <li><p><strong>ms</strong> (<a class="reference internal" href="pyR2D2.ModelS.html#pyR2D2.ModelS" title="pyR2D2.ModelS"><em>pyR2D2.ModelS</em></a>) – Model S based stratification.  <code class="docutils literal notranslate"><span class="pre">d.ms.read()</span></code></p></li>
-<li><p><strong>qa</strong> (<em>qp</em><em>,</em>) – Checkpoint before / after step n.
-<code class="docutils literal notranslate"><span class="pre">d.qp.read(n,</span> <span class="pre">n_prev)</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qa.read(n,</span> <span class="pre">n_aftr)</span></code></p></li>
+<li><p><strong>qp</strong> (<em>pyR2D2.Previous</em>) – Raw state just before step n (prev).  <code class="docutils literal notranslate"><span class="pre">d.qp.read(n,</span> <span class="pre">n_prev)</span></code></p></li>
+<li><p><strong>qa</strong> (<em>pyR2D2.After</em>) – Raw state just after step n (aftr).  <code class="docutils literal notranslate"><span class="pre">d.qa.read(n,</span> <span class="pre">n_aftr)</span></code></p></li>
 <li><p><strong>time</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Time at a selected step. See <a class="reference internal" href="#pyR2D2.Data.time_read" title="pyR2D2.Data.time_read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pyR2D2.Data.time_read()</span></code></a></p></li>
 <li><p><strong>qc</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – 3D checkpoint data. See <a class="reference internal" href="#pyR2D2.Data.qc_read" title="pyR2D2.Data.qc_read"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pyR2D2.Data.qc_read()</span></code></a></p></li>
 <li><p><strong>sync</strong> (<a class="reference internal" href="pyR2D2.Sync.html#pyR2D2.Sync" title="pyR2D2.Sync"><em>pyR2D2.Sync</em></a>)</p></li>
 <li><p><strong>eos</strong> (<a class="reference internal" href="pyR2D2.cpp_util.EOS.html#pyR2D2.cpp_util.EOS" title="pyR2D2.cpp_util.EOS"><em>pyR2D2.cpp_util.EOS</em></a>)</p></li>
 <li><p><strong>yinyang</strong> (<a class="reference internal" href="pyR2D2.cpp_util.YinYang.html#pyR2D2.cpp_util.YinYang" title="pyR2D2.cpp_util.YinYang"><em>pyR2D2.cpp_util.YinYang</em></a>)</p></li>
-<li><p><strong>appear.</strong> (<em>help</em><em>(</em><em>d.qt</em><em>) </em><em>(or </em><em>d.qt? in IPython</em><em>) </em><em>shows how to read and which variables</em>)</p></li>
-<li><p><strong>format</strong> (<em>Output</em>)</p></li>
-<li><p><strong>-------------</strong></p></li>
-<li><p><strong>automatically</strong> (<em>The format is detected</em>)</p></li>
-<li><p><strong>files</strong> (<em>format = &quot;compressed&quot;</em><em> (</em><em>R2D2plus DEC-576</em><em>) </em><em>the readers above read the new</em>)</p></li>
-<li><p><strong>pr</strong><strong>,</strong> (<em>with the same arguments</em><em>, </em><em>attribute names and array shapes</em><em>, </em><em>and compute</em>)</p></li>
-<li><p><strong>that</strong> (<em>te</em><em>, </em><em>op from ro</em><em>, </em><em>se with param/eos_table.tbl</em><em> (</em><em>not stored in</em>)</p></li>
-<li><p><strong>&quot;compressed&quot;.</strong> (<em>format</em><em>)</em><em>. d.p.output_format is &quot;legacy&quot; or</em>)</p></li>
 </ul>
 </dd>
 </dl>
-<p>:ivar See <code class="xref py py-mod docutils literal notranslate"><span class="pre">pyR2D2.data_io.compressed</span></code>.:</p>
 <p class="rubric">Methods Summary</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
