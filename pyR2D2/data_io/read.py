@@ -1,6 +1,8 @@
 import gc
+import inspect
 import os
 import subprocess
+import textwrap
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -110,8 +112,6 @@ class _BaseRemapReader(_BaseReader):
         for key, value in qq.items():
             if key not in ["x", "y", "z"]:
                 self.__dict__[key] = value
-
-        self._add_docstring()
 
     def _allocate_remap_qq(self, ijk: tuple, keys: list = None):
         """
@@ -286,36 +286,42 @@ class _BaseRemapReader(_BaseReader):
                 out[key] = eos.remap(key, out["ro"], out["se"], iz)
         return {k: out[k] for k in keys}
 
-    def _add_docstring(self):
-        docstring = "\n"
-        docstring += "    Attributes\n"
-        docstring += "    ----------\n"
-        docstring += "    ro: numpy.ndarray, float\n"
-        docstring += "        density\n"
-        docstring += "    vx: numpy.ndarray, float\n"
-        docstring += "        x velocity\n"
-        docstring += "    vy: numpy.ndarray, float\n"
-        docstring += "        y velocity\n"
-        docstring += "    vz: numpy.ndarray, float\n"
-        docstring += "        z velocity\n"
-        docstring += "    bx: numpy.ndarray, float\n"
-        docstring += "        x magnetic field\n"
-        docstring += "    by: numpy.ndarray, float\n"
-        docstring += "        y magnetic field\n"
-        docstring += "    bz: numpy.ndarray, float\n"
-        docstring += "        z magnetic field\n"
-        docstring += "    se: numpy.ndarray, float\n"
-        docstring += "        specific entropy\n"
-        docstring += "    ph: numpy.ndarray, float\n"
-        docstring += "        div B cleaning variable (not included in zarr file)\n"
-        docstring += "    pr: numpy.ndarray, float\n"
-        docstring += "        pressure (not included in zarr file)\n"
-        docstring += "    te: numpy.ndarray, float\n"
-        docstring += "        temperature (not included in zarr file)\n"
-        docstring += "    op: numpy.ndarray, float\n"
-        docstring += "        opacity (not included in zarr file)\n"
 
-        self.__class__.__doc__ = self.__class__.__doc__ + docstring
+# Attributes of the readers of remap/qq (d.qf, d.qr, d.qx, d.qz, d.qm). Appended to the class
+# docstrings below, so help() and the manual show them (before 2026-12-03 they were added only
+# after a read from zarr, and once more at every such read).
+_REMAP_ATTRIBUTES = """
+    Attributes
+    ----------
+    ro : numpy.ndarray, float32
+        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)
+    vx : numpy.ndarray, float32
+        x velocity [cm s^-1]. x is the vertical (radial) direction.
+    vy : numpy.ndarray, float32
+        y velocity [cm s^-1]
+    vz : numpy.ndarray, float32
+        z velocity [cm s^-1]
+    bx : numpy.ndarray, float32
+        x (vertical) magnetic field [G]
+    by : numpy.ndarray, float32
+        y magnetic field [G]
+    bz : numpy.ndarray, float32
+        z magnetic field [G]
+    se : numpy.ndarray, float32
+        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)
+    ph : numpy.ndarray, float32
+        div B cleaning variable (not in the zarr file; ``None`` in the compressed format)
+    pr : numpy.ndarray, float32
+        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note; not in the zarr file)
+    te : numpy.ndarray, float32
+        temperature perturbation from ``d.p.te0`` [K] (see Note; not in the zarr file)
+    op : numpy.ndarray, float32
+        opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).
+        Zero in a run without the EOS table.
+
+    The arrays are attributes (``d.qf.ro``), not items of a dictionary. An attribute that was not
+    read is ``None``.
+"""
 
 
 class XSelect(_BaseRemapReader):
@@ -356,7 +362,7 @@ class XSelect(_BaseRemapReader):
         Parameters
         ----------
         xs : float
-            A selected height for data
+            A selected x (height, [cm]) for data; the nearest grid is read
         n : int
             A selected time step for data
         keys : str, list, or tuple
@@ -499,13 +505,13 @@ class ZSelect(_BaseRemapReader):
 
     def read(self, zs: float, n: int):
         """
-        Reads 2D slice data at constant z
-        The data is stored in self.qz dictionary
+        Reads 2D selected data at a certain z (all variables).
+        The data are stored as attributes: ``d.qz.ro``, ``d.qz.vx``, ...
 
         Parameters
         ----------
         zs : float
-            A selected z for data
+            A selected z for data; the nearest grid is read
         n : int
             A selected time step for data
 
@@ -600,8 +606,10 @@ class MPIRegion(_BaseRemapReader):
 
     def read(self, ixrt, n):
         """
-        Reads 3D data at a selected a MPI process in x-direction.
-        corrensponding to ixr-th region in remap coordinate
+        Reads 3D data of a selected MPI process in the x direction,
+        corresponding to the ixrt-th region in the remap coordinate.
+        The data are stored as attributes: ``d.qm.ro``, ``d.qm.vx``, ...;
+        ``d.qm.i_ixrt`` are the x indices of the region.
 
         Parameters
         ----------
@@ -698,7 +706,7 @@ class FullData(_BaseRemapReader):
     ):
         """
         Reads 3D full data
-        The data is stored in self.qq dictionary
+        The data are stored as attributes: ``d.qf.ro``, ``d.qf.vx``, ...
 
         Parameters
         ----------
@@ -711,6 +719,7 @@ class FullData(_BaseRemapReader):
                 - "vx", "vy", "vz": velocities
                 - "bx", "by", "bz": magnetic fields
                 - "se": entropy
+                - "pr": pressure (not included in zarr file)
                 - "ph": div B cleaning (not included in zarr file)
                 - "te": temperature (not included in zarr file)
                 - "op": Opacity (not included in zarr file)
@@ -1183,7 +1192,7 @@ class RestrictedData(_BaseRemapReader):
     ):
         """
         Reads 3D restricted-area data
-        The data is stored in self.qr dictionary
+        The data are stored as attributes: ``d.qr.ro``, ``d.qr.vx``, ...
 
         Parameters
         ----------
@@ -1358,59 +1367,93 @@ class RestrictedData(_BaseRemapReader):
         }
 
 
+for _cls in (XSelect, ZSelect, MPIRegion, FullData, RestrictedData):
+    # cleandoc: Python 3.13 からは __doc__ の字下げが取れている。どの版でも同じ形にそろえる
+    _cls.__doc__ = inspect.cleandoc(_cls.__doc__) + "\n" + textwrap.dedent(_REMAP_ATTRIBUTES)
+del _cls
+
+
 class OpticalDepth(_BaseReader):
     """
     Class for 2D data at certain optical depths
 
     Usage
     -----
-    ``d.qt.read(n)`` reads the tau = 1, 0.1, 0.01 surfaces at step ``n``.
-    Then use ``d.qt.rt, d.qt.he, d.qt.fr, d.qt.ro, ...`` for tau = 1,
-    ``d.qt.rt01`` for tau = 0.1 and ``d.qt.rt001`` for tau = 0.01 (see Attributes).
+    ``d.qt.read(n)`` reads the tau = 1, 0.1, 0.01 surfaces at step ``n`` (the number ``nd_tau``).
+    Then use ``d.qt.ro, d.qt.te, d.qt.vx, d.qt.he, d.qt.fr, ...`` for tau = 1,
+    ``d.qt.ro01, d.qt.te01, ...`` for tau = 0.1 and ``d.qt.ro001, d.qt.te001, ...`` for tau = 0.01
+    (see Attributes). The emergent intensity is ``d.qt.rt`` only (see ``rt`` below).
+    The time of the step is ``d.time_read(n, tau=True)``.
 
     Important
     ---------
     pyR2D2.Data class can access this class as :code:`pyR2D2.Data.qt`
 
+    Note
+    ----
+    ``ro``, ``se``, ``pr`` and ``te`` on the tau surfaces are **total** values, not perturbations
+    from the background (unlike ``d.qf``, ``d.qs`` and the other readers of the 3D box).
+    tau is the gray (Rosseland) optical depth, integrated vertically from the top of the box.
+
     Attributes
     ----------
-    rt : numpy.ndarray, float
-        raditive intensity
-    ro : numpy.ndarray, float
-        density
-    se : numpy.ndarray, float
-        specific entropy
-    pr : numpy.ndarray, float
-        pressure (not included in zarr file)
-    te : numpy.ndarray, float
-        temperature (not included in zarr file)
-    vx : numpy.ndarray, float
-        x velocity
-    vy : numpy.ndarray, float
-        y velocity
-    vz : numpy.ndarray, float
-        z velocity
-    bx : numpy.ndarray, float
-        x magnetic field
-    by : numpy.ndarray, float
-        y magnetic field
-    bz : numpy.ndarray, float
-        z magnetic field
-    he : numpy.ndarray, float
-        height of the optical depth
-    fr : numpy.ndarray, float
-        radiative flux at the optical depth
+    rt : numpy.ndarray, float32
+        emergent radiative intensity [erg cm^-2 s^-1 sr^-1]: the frequency-integrated (gray)
+        intensity of the vertically upward ray (mu = 1), integrated from the bottom to the top of
+        the box, at the top of the box. It is one value per column, not a value on a tau surface:
+        only ``rt`` has it, and ``rt01`` and ``rt001`` are zero everywhere.
+    ro : numpy.ndarray, float32
+        density [g cm^-3] (total)
+    se : numpy.ndarray, float32
+        specific entropy [erg g^-1 K^-1] (total)
+    pr : numpy.ndarray, float32
+        pressure [dyn cm^-2] (total; not included in zarr file)
+    te : numpy.ndarray, float32
+        temperature [K] (total; not included in zarr file)
+    vx : numpy.ndarray, float32
+        x velocity [cm s^-1]. x is the vertical (radial) direction.
+    vy : numpy.ndarray, float32
+        y velocity [cm s^-1]
+    vz : numpy.ndarray, float32
+        z velocity [cm s^-1]
+    bx : numpy.ndarray, float32
+        x (vertical) magnetic field [G]
+    by : numpy.ndarray, float32
+        y magnetic field [G]
+    bz : numpy.ndarray, float32
+        z magnetic field [G]
+    he : numpy.ndarray
+        radius of the tau surface from the center of the star [cm], i.e. ``rstar + height``
+        (not the height above the photosphere). float64 in the compressed format, float32 in
+        the legacy format.
+    height : numpy.ndarray, float32
+        height of the tau surface from ``d.p.rstar``, ``r - rstar`` [cm]
+        (compressed format only)
+    fr : numpy.ndarray, float32
+        vertical radiative flux at the tau surface [erg cm^-2 s^-1], positive upward (net flux)
 
-    Important
-    ---------
-    Each attibutes have three values at optical depths 1, 0.1, and 0.01
-    These correspond to, for example, rt, rt01, and rt001
+    Each attribute above except ``rt`` has three arrays of the shape ``(jx, kx)``, at the optical
+    depths 1, 0.1 and 0.01: for example ``te``, ``te01`` and ``te001``, or ``height``,
+    ``height01`` and ``height001``.
+
+    Missing points
+    --------------
+    Where a tau surface is not inside the box (it lies above the top), R2D2plus writes zero for
+    all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so
+    on) marks them. There ``ro``, ``se``, ``pr``, ``te``, ``vx`` ... ``bz``, ``fr`` and ``height``
+    are zero. Two attributes are not zero:
+
+    - ``he``, ``he01``, ``he001`` are ``rstar`` there in the compressed format, because pyR2D2
+      adds ``rstar`` to the written ``height`` (zero). It is not a surface at the height 0; mask
+      with ``ro* > 0``. (In the legacy format the file has the radius itself, and ``he*`` is zero.)
+    - ``rt`` has its normal value, as it does not belong to a tau surface.
 
     R2D2plus の多群輻射輸送 (m_in > 13 のファイル) では、群別の射出強度が
-    rt1, rt2, ... という属性で読める (rt と同じく tau = 1 の面のみ)。
+    rt1, rt2, ... という属性で読める (rt と同じく箱の上端の値で、面ごとの値ではない。
+    rt1_01 などは 0)。rt は群の和。
 
     R2D2plus の新出力形式 (``format = "compressed"``) では、pr, te は tau 面の
-    ro, se から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた
+    ro, se (全量) から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた
     ``r - rstar`` [cm] は height, height01, height001 で読める。
 
     """
@@ -1550,7 +1593,7 @@ class OpticalDepth(_BaseReader):
     ):
         """
         Reads 2D data at certain optical depths.
-        The data is stored in self.qt dictionary.
+        The data are stored as attributes: ``d.qt.ro``, ``d.qt.ro01``, ``d.qt.ro001``, ...
         In this version the selected optical depth is 1, 0.1, and 0.01
 
         Parameters
@@ -1564,7 +1607,8 @@ class OpticalDepth(_BaseReader):
         keys : str or list or tuple, optional
             List of values to read. If 'all', all values are read. By default 'all'.
             It works only when the data come from zarr (``zarr_flag=True``, or no binary file for ``n``).
-            The binary file is always read whole. With zarr, attributes not in ``keys`` keep the
+            The binary file (``qq.dac.*`` or, in the compressed format, ``qq.c.*``) is always read
+            whole. With zarr, attributes not in ``keys`` keep the
             values of the previous read. ``pr`` and ``te`` of a run in the compressed format are not
             in the zarr; they are made from ``ro`` and ``se`` (read for this).
             ``d.qt.read(n, ["te"])`` is the same as ``d.qt.read(n, keys=["te"])``, as in
@@ -1827,10 +1871,13 @@ class OnTheFly(_BaseReader):
 
     Usage
     -----
-    ``d.vc.read(n)`` reads all on-the-fly diagnostics at step ``n``.
+    ``d.vc.read(n)`` reads all on-the-fly diagnostics at step ``n`` (the number ``nd_vl``).
     Then use e.g. ``d.vc.rom, d.vc.sem, d.vc.serms`` (means/RMS vs height) and
-    ``d.vc.se_xz, d.vc.bx_xy`` (2D cuts). ``d.vc.read_et(n)`` adds ``d.vc.etm``
-    (R2D2plus only). See Attributes for the full list.
+    ``d.vc.se_xz, d.vc.bx_xy`` (2D cuts). ``read`` also reads ``d.vc.etm``
+    (R2D2plus only; :py:meth:`read_et` reads it alone). See Attributes for the full list:
+    it has the names of this run (``d.p.cl``), in the order of the files ``vl_xy``, ``vl_xz``,
+    ``vl_flux`` (and ``vl_spex`` in the Yin-Yang grid). Quantities are in CGS units
+    (magnetic field in G); a unit is given where it has been checked against R2D2plus.
 
     R2D2plus の量の並び 2 (restart の ``vl_layout = 2``、DEC-671) のランは、
     ``vl_xy`` に B と電流の相関・項目別の加熱率 (``qrk`` など) が、``vl_flux`` に
@@ -1873,8 +1920,10 @@ class OnTheFly(_BaseReader):
 
     def read(self, n):
         """
-        Reads on the fly analysis data from fortran.
-        The data is stored in self.vc dictionary
+        Reads on-the-fly analysis data (``remap/vl``).
+        The data are stored as attributes: ``d.vc.rom``, ``d.vc.se_xz``, ... (names in ``d.p.cl``).
+        ``etm``, ``hist_te``, ``hist_ro``, ``em_x``, ``em_y`` and ``em_z`` are read as well
+        (``None`` when the run does not have the file).
 
         Parameters
         ----------
@@ -2089,16 +2138,24 @@ class OnTheFly(_BaseReader):
                 saved_attributes = json.load(f)
         except FileNotFoundError:
             saved_attributes = {}
-        for key in self.__dict__.keys():
-            type_name = "numpy.ndarray, float"
 
-            docstring += gene_space + f"{key} : {type_name}\n"
-            if key in saved_attributes:
-                docstring += gene_space + desc_space + saved_attributes[key] + "\n"
-            else:
-                docstring += "\n"
+        # 名前はランの c.dac (d.p.cl) から。read の前は属性が無いランもあるので __dict__ ではなく cl を見る
+        # 2 次元のランなど remap/vl の無いランには m2d_* も cl も無い
+        p = self.data.p
+        m_total = sum(getattr(p, name, 0) for name in ("m2d_xy", "m2d_xz", "m2d_flux"))
+        if getattr(p, "geometry", None) == "YinYang":
+            m_total += getattr(p, "m2d_spex", 0)
+        keys = [str(key).strip() for key in list(getattr(p, "cl", []))[:m_total]]
+        keys += ["etm", "hist_te", "hist_ro", "em_x", "em_y", "em_z"]
+        for key in dict.fromkeys(keys):
+            docstring += gene_space + f"{key} : numpy.ndarray, float32\n"
+            docstring += gene_space + desc_space + saved_attributes.get(key, "(no description yet)") + "\n"
 
-        self.__class__.__doc__ = self.__class__.__doc__ + docstring
+        # Data を作るたびに足さない: 元の docstring に付け直す
+        cls = self.__class__
+        if "_doc_base" not in cls.__dict__:
+            cls._doc_base = inspect.cleandoc(cls.__doc__ or "") + "\n"
+        cls.__doc__ = cls._doc_base + docstring
 
     ##############################
 
@@ -2127,28 +2184,30 @@ class Slice(_BaseReader):
 
     Attributes
     ----------
-    ro : numpy.ndarray, float
-        density
-    vx : numpy.ndarray, float
-        x velocity
-    vy : numpy.ndarray, float
-        y velocity
-    vz : numpy.ndarray, float
-        z velocity
-    bx : numpy.ndarray, float
-        x magnetic field
-    by : numpy.ndarray, float
-        y magnetic field
-    bz : numpy.ndarray, float
-        z magnetic field
-    se : numpy.ndarray, float
-        specific entropy
-    ph : numpy.ndarray, float
+    ro : numpy.ndarray, float32
+        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)
+    vx : numpy.ndarray, float32
+        x velocity [cm s^-1]. x is the vertical (radial) direction.
+    vy : numpy.ndarray, float32
+        y velocity [cm s^-1]
+    vz : numpy.ndarray, float32
+        z velocity [cm s^-1]
+    bx : numpy.ndarray, float32
+        x (vertical) magnetic field [G]
+    by : numpy.ndarray, float32
+        y magnetic field [G]
+    bz : numpy.ndarray, float32
+        z magnetic field [G]
+    se : numpy.ndarray, float32
+        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)
+    ph : numpy.ndarray, float32
         div B cleaning variable
-    pr : numpy.ndarray, float
-        pressure perturbation (see Note)
-    te : numpy.ndarray, float
-        temperature perturbation (see Note)
+    pr : numpy.ndarray, float32
+        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)
+    te : numpy.ndarray, float32
+        temperature perturbation from ``d.p.te0`` [K] (see Note)
+
+    The slice output has no opacity ``op``.
 
     """
 
@@ -2254,7 +2313,7 @@ class Slice(_BaseReader):
     ):
         """
         Reads 2D data of slice.
-        The data is stored in self.ql dictionary
+        The data are stored as attributes: ``d.qs.ro``, ``d.qs.vx``, ...
 
         Parameters
         ----------
@@ -2683,8 +2742,50 @@ class TwoDimension(_BaseReader):
     Usage
     -----
     ``d.q2.read(n)`` reads the full data of a 2D run at step ``n``.
-    Access by key: ``d.q2['ro'], d.q2['se'], d.q2['tu'], ...``
-    (``ro, vx, vy, vz, bx, by, bz, se, pr, te, op, tu`` ...).
+    Then use ``d.q2.ro, d.q2.se, d.q2.tu, ...`` (see Attributes).
+    This reader is for 2D runs only; a 3D run has no such file (use ``d.qf``).
+
+    Note
+    ----
+    In R2D2plus runs, ``ro``, ``se``, ``pr`` and ``te`` are perturbations from the background
+    ``d.p.ro0``, ``d.p.se0``, ``d.p.pr0``, ``d.p.te0`` (1D in x, margins excluded), as R2D2plus
+    writes them; for the compressed format, pyR2D2 computes ``pr``, ``te`` and ``op`` from
+    ``ro`` and ``se``. The total temperature is ``d.p.te0[:, None] + d.q2.te`` (x is the first axis).
+
+    Important
+    ---------
+    pyR2D2.Data class can access this class as :code:`pyR2D2.Data.q2`
+
+    Attributes
+    ----------
+    ro : numpy.ndarray, float32
+        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)
+    vx : numpy.ndarray, float32
+        x velocity [cm s^-1]. x is the vertical (radial) direction.
+    vy : numpy.ndarray, float32
+        y velocity [cm s^-1]
+    vz : numpy.ndarray, float32
+        z velocity [cm s^-1]
+    bx : numpy.ndarray, float32
+        x (vertical) magnetic field [G]
+    by : numpy.ndarray, float32
+        y magnetic field [G]
+    bz : numpy.ndarray, float32
+        z magnetic field [G]
+    se : numpy.ndarray, float32
+        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)
+    pr : numpy.ndarray, float32
+        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)
+    te : numpy.ndarray, float32
+        temperature perturbation from ``d.p.te0`` [K] (see Note)
+    op : numpy.ndarray, float32
+        opacity kappa [cm^2 g^-1], the total value (not a perturbation)
+    tu : numpy.ndarray, float32
+        optical depth (dimensionless), integrated vertically from the top of the box
+    fr : numpy.ndarray, float32
+        vertical radiative flux [erg cm^-2 s^-1], positive upward
+
+    All arrays have the shape ``(ix, jx)``.
     """
 
     def __init__(self, data):
@@ -2711,7 +2812,7 @@ class TwoDimension(_BaseReader):
     def read(self, n):
         """
         Reads full data of 2D calculation
-        The data is stored in self.q2 dictionary
+        The data are stored as attributes: ``d.q2.ro``, ``d.q2.tu``, ...
 
         Parameters
         ----------
@@ -3318,6 +3419,8 @@ class Previous(_BasePrevAftr):
             A selected time step for data
         n_prev : int
             A selected previous time step for data
+        zarr_flag : bool
+            If True, read from zarr format instead of binary format
         """
 
         self._read(n, n_prev, zarr_flag=zarr_flag)
@@ -3407,6 +3510,8 @@ class After(_BasePrevAftr):
             A selected time step for data
         n_aftr : int
             A selected after time step for data
+        zarr_flag : bool
+            If True, read from zarr format instead of binary format
         """
 
         self._read(n, n_aftr, zarr_flag=zarr_flag)

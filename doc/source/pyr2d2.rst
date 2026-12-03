@@ -43,7 +43,7 @@ All APIs are shown in :doc:`/api_reference`.
 :class:`pyR2D2.Data`
 --------------------------
 
-pyR2D2D2 provides a class :py:class:`pyR2D2.Data` to handle data in an object-oriented manner. Instance can be created as follows:
+pyR2D2 provides a class :py:class:`pyR2D2.Data` to handle data in an object-oriented manner. Instance can be created as follows:
 
 pyR2D2には :py:class:`pyR2D2.Data` クラスが定義してあり、これをオブジェクト指向的に用いてデータを取り扱う。以下のようにしてインスタンスを作成する。
 
@@ -58,9 +58,10 @@ pyR2D2には :py:class:`pyR2D2.Data` クラスが定義してあり、これを�
     help(pyR2D2)
     help(pyR2D2.Data)
 
-などとすると実行環境で、モジュール全体や各関数の簡単な説明を見ることができる。            
+などとすると実行環境で、モジュール全体や各関数の簡単な説明を見ることができる。
+読み手ごとの量の一覧 (名前・単位・全量か背景からの摂動か) は ``help(d.qf)``、``help(d.qt)``、``help(d.qs)``、``help(d.vc)``、``help(d.p)`` などで見られる (``d = pyR2D2.Data(datadir)`` の後)。
+3 次元の箱の読み手 (``d.qf`` など) の ``ro``・``se``・``pr``・``te`` は背景 ``d.p.ro0`` などからの摂動、tau 面 (``d.qt``) のものは全量である。
 
-最終更新日：|today|
 出力の番号と時刻
 --------------------------
 

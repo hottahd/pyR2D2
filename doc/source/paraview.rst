@@ -21,14 +21,17 @@ Paraviewを用いた3Dデータ表示
 
 .. code:: python
 
-    d = pyR2D2.read.R2D2Data('data/') # dataディレクトリにあるデータを読込
-    d.qf.read(100, ['bx', 'by', 'bz']) # 100番目の3次元データを読込
-    bb = sqrt(d.qq['bx']**2 + d.qq['by']**2 + d.qq['bz']**2) # 磁場の強さを計算
-    d.qt.read(100) # 100番目のtau=1の2次元データを読込
+    import numpy as np
+    import pyR2D2
 
-    pyR2D2.write.vtk.write_3D(bb, d.x, d.y, d.z,'bb.vtk','bb')
+    d = pyR2D2.Data('data/') # dataディレクトリにあるデータを読込
+    d.qf.read(100, ['bx', 'by', 'bz']) # 100番目の3次元データを読込
+    bb = np.sqrt(d.qf.bx**2 + d.qf.by**2 + d.qf.bz**2) # 磁場の強さを計算
+    d.qt.read(200) # tau面の200番目のデータを読込 (tau面の番号は3次元データの番号と別。d.time_read で時刻を確かめる)
+
+    pyR2D2.write.vtk.write_3D(bb, d.x, d.y, d.z, 'bb.vtk', 'bb')
     # 変数名をbbとしてファイル名bb.vtkに3次元データを出力
-    pyR2D2.write.write_optical_surface(d.qt.rt, d.qt.he, d.y, d.z, 'in.vtk', 'in')
+    pyR2D2.write.vtk.write_optical_surface(d.qt.rt, d.qt.he, d.y, d.z, 'in.vtk', 'in')
     # 変数名をinとしてファイル名in.vtkに2次元データを出力
 
 Paraviewを用いて3次元表示

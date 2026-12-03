@@ -1,5 +1,4 @@
 {
-    "data": "pyR2D2.Data instance",
     "su": "number of grid points of upflows",
     "sd": "number of grid points of downflows",
     "rom": "mean density",

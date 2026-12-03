@@ -1,3 +1,4 @@
+import inspect
 import os
 import pydoc
 
@@ -642,16 +643,24 @@ class Parameters:
         except FileNotFoundError:
             saved_attributes = {}
         for key in self.__dict__.keys():
+            if key.startswith("_"):
+                continue
             value_type = type(self.__dict__[key])
             type_name = (
                 value_type.__name__
                 if value_type.__module__ == "builtins"
                 else f"{value_type.__module__}.{value_type.__name__}"
             )
+            # pathlib._local.PosixPath など、実装によって変わる名前は出さない
+            if isinstance(self.__dict__[key], os.PathLike):
+                type_name = "pathlib.Path"
 
             docstring += gene_space + f"{key} : {type_name}\n"
-            if key in saved_attributes:
-                docstring += gene_space + desc_space + saved_attributes[key] + "\n"
-            else:
-                docstring += "\n"
-        self.__class__.__doc__ = self.__class__.__doc__ + docstring
+            docstring += (
+                gene_space + desc_space + (saved_attributes.get(key) or "(no description yet)") + "\n"
+            )
+        # Data を作るたびに足さない (2026-12-03 まで Attributes が重なっていた): 元の docstring に付け直す
+        cls = self.__class__
+        if "_doc_base" not in cls.__dict__:
+            cls._doc_base = inspect.cleandoc(cls.__doc__ or "") + "\n"
+        cls.__doc__ = cls._doc_base + docstring

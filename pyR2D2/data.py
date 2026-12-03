@@ -48,19 +48,21 @@ class Data:
     qt : pyR2D2.OpticalDepth
         2D data on optical-depth surfaces (tau = 1, 0.1, 0.01).
         ``d.qt.read(n)`` -> ``d.qt.rt, he, fr, ro, se, vx, ...``
-        (``rt`` at tau=1, ``rt01`` at 0.1, ``rt001`` at 0.01; multigroup ``rt1, rt2, ...``)
+        (``ro`` at tau=1, ``ro01`` at 0.1, ``ro001`` at 0.01, and so on; the emergent intensity
+        is ``rt`` only, ``rt01`` and ``rt001`` are zero; multigroup ``rt1, rt2, ...``).
+        ``ro, se, pr, te`` are total values here, perturbations in the other readers.
     vc : pyR2D2.OnTheFly
         On-the-fly means, RMS, correlations and xy/xz cuts (``remap/vl``).
         ``d.vc.read(n)`` -> ``d.vc.rom, sem, serms, se_xz, bx_xy, ...``
         (``n`` は ``nd_vl`` の番号。出力の間隔が 4 つでないランでは ``nd`` と同じ);
-        ``d.vc.read_et(n)`` -> ``d.vc.etm`` (R2D2plus only)
+        ``d.vc.etm`` (R2D2plus only) は ``read`` が一緒に読む
     qs : pyR2D2.Slice
         2D slice output (``slice/``).
         ``d.qs.read(n_slice, direc, n)`` -> ``d.qs.ro, vx, ..., pr, te``
         (``n`` は ``nd_slice`` の番号。出力の間隔が 4 つでないランでは ``nd_tau`` と同じ)
     q2 : pyR2D2.TwoDimension
-        Full data of a 2D run (dict access).
-        ``d.q2.read(n)`` -> ``d.q2['ro'], d.q2['tu'], ...``
+        Full data of a 2D run (2D runs only).
+        ``d.q2.read(n)`` -> ``d.q2.ro, d.q2.tu, ...``
     ms : pyR2D2.ModelS
         Model S based stratification.  ``d.ms.read()``
     qp, qa : pyR2D2.Previous, pyR2D2.After
@@ -225,8 +227,8 @@ class Data:
 
     def time_read(self, n, tau=False, verbose=True, use_zip=False, kind=None):
         """
-        Reads time at a selected time step
-        The data is stored in self.t
+        Reads time at a selected time step [s]
+        The time is returned and also stored in ``d.time``
 
         Parameters
         ----------
@@ -235,7 +237,7 @@ class Data:
         tau : bool
             if True time for optical depth (high cadence). Same as ``kind="tau"``
         verbose: bool
-            if True, print a message indicating that the time variable has been stored in self.time
+            if True, print a message indicating that the time has been stored in ``d.time``
         use_zip: bool
             if True, read time from time.zip instead of the original files
             if False, read from the original file if it exists; otherwise, fall back to time.zip.
@@ -248,7 +250,7 @@ class Data:
         Returns
         -------
         time : float
-            time at a selected time step
+            time at a selected time step [s]
         """
 
         subdir = self._time_family(kind, tau)
@@ -280,7 +282,7 @@ class Data:
                 self.time = np.fromfile(f, self.endian + "d", 1)[0]
 
         if verbose:
-            print("### time is stored in self.time ###")
+            print("### time is stored in d.time ###")
 
         return self.time
 
@@ -459,7 +461,7 @@ class Data:
     def qc_read(self, n, end_step=False):
         """
         Reads 3D full data for checkpoint
-        The data is stored in self.qc dictionary
+        The data is stored in ``d.qc``, an array of the shape ``(ixg, jxg, kxg, mtype)`` (margins included)
 
         Parameters
         ----------
