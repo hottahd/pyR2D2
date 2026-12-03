@@ -288,9 +288,16 @@ class _BaseRemapReader(_BaseReader):
 
 
 # Attributes of the readers of remap/qq (d.qf, d.qr, d.qx, d.qz, d.qm). Appended to the class
-# docstrings below, so help() and the manual show them (before 2026-12-03 they were added only
+# docstrings below, so help() and the manual show them. Attributes must stay the last section:
+# napoleon takes everything up to the next known section header as an attribute (before 2026-12-03 they were added only
 # after a read from zarr, and once more at every such read).
 _REMAP_ATTRIBUTES = """
+    Notes
+    -----
+    The arrays are attributes (``d.qf.ro``), not items of a dictionary. An attribute that was not
+    read is ``None``. Velocity and magnetic field have no background, so they are total values.
+    The same list in Japanese is in the R2D2plus manual (output_quantities).
+
     Attributes
     ----------
     ro : numpy.ndarray, float32
@@ -319,10 +326,6 @@ _REMAP_ATTRIBUTES = """
     op : numpy.ndarray, float32
         opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).
         Zero in a run without the EOS table.
-
-    The arrays are attributes (``d.qf.ro``), not items of a dictionary. An attribute that was not
-    read is ``None``. Velocity and magnetic field have no background, so they are total values.
-    The same list in Japanese is in the R2D2plus manual (output_quantities).
 """
 
 
@@ -1399,6 +1402,29 @@ class OpticalDepth(_BaseReader):
     R2D2plus writes the tau surfaces only in 3D photospheric runs with the multi-ray radiative
     transfer; 2D runs have ``d.q2.tu`` and ``d.q2.fr`` instead.
 
+    Each attribute below except ``rt`` has three arrays of the shape ``(jx, kx)``, at the optical
+    depths 1, 0.1 and 0.01: for example ``te``, ``te01`` and ``te001``, or ``height``,
+    ``height01`` and ``height001``.
+
+    **Missing points.**
+    Where a tau surface is not inside the box (it lies above the top or below the bottom),
+    R2D2plus writes zero for all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so
+    on) marks them. There ``ro``, ``se``, ``pr``, ``te``, ``vx`` ... ``bz``, ``fr`` and ``height``
+    are zero. Two attributes are not zero:
+
+    - ``he``, ``he01``, ``he001`` are ``rstar`` there in the compressed format, because pyR2D2
+      adds ``rstar`` to the written ``height`` (zero). It is not a surface at the height 0; mask
+      with ``ro* > 0``. (In the legacy format the file has the radius itself, and ``he*`` is zero.)
+    - ``rt`` has its normal value, as it does not belong to a tau surface.
+
+    R2D2plus の多群輻射輸送 (m_in > 13 のファイル) では、群別の射出強度が
+    rt1, rt2, ... という属性で読める (rt と同じく箱の上端の値で、面ごとの値ではない。
+    rt1_01 などは 0)。rt は群の和。
+
+    R2D2plus の新出力形式 (``format = "compressed"``) では、pr, te は tau 面の
+    ro, se (全量) から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた
+    ``r - rstar`` [cm] は height, height01, height001 で読める。
+
     Attributes
     ----------
     rt : numpy.ndarray, float32
@@ -1437,30 +1463,6 @@ class OpticalDepth(_BaseReader):
         (compressed format only)
     fr : numpy.ndarray, float32
         vertical radiative flux at the tau surface [erg cm^-2 s^-1], positive upward (net flux)
-
-    Each attribute above except ``rt`` has three arrays of the shape ``(jx, kx)``, at the optical
-    depths 1, 0.1 and 0.01: for example ``te``, ``te01`` and ``te001``, or ``height``,
-    ``height01`` and ``height001``.
-
-    Missing points
-    --------------
-    Where a tau surface is not inside the box (it lies above the top or below the bottom),
-    R2D2plus writes zero for all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so
-    on) marks them. There ``ro``, ``se``, ``pr``, ``te``, ``vx`` ... ``bz``, ``fr`` and ``height``
-    are zero. Two attributes are not zero:
-
-    - ``he``, ``he01``, ``he001`` are ``rstar`` there in the compressed format, because pyR2D2
-      adds ``rstar`` to the written ``height`` (zero). It is not a surface at the height 0; mask
-      with ``ro* > 0``. (In the legacy format the file has the radius itself, and ``he*`` is zero.)
-    - ``rt`` has its normal value, as it does not belong to a tau surface.
-
-    R2D2plus の多群輻射輸送 (m_in > 13 のファイル) では、群別の射出強度が
-    rt1, rt2, ... という属性で読める (rt と同じく箱の上端の値で、面ごとの値ではない。
-    rt1_01 などは 0)。rt は群の和。
-
-    R2D2plus の新出力形式 (``format = "compressed"``) では、pr, te は tau 面の
-    ro, se (全量) から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた
-    ``r - rstar`` [cm] は height, height01, height001 で読める。
 
     """
 
@@ -2184,6 +2186,7 @@ class Slice(_BaseReader):
     The total temperature is ``d.p.te0[i] + d.qs.te`` for an x slice (``direc='x'``), where
     ``i = np.argmin(np.abs(d.p.x - d.p.x_slice[n_slice]))`` is the x index of the slice,
     and ``d.p.te0[:, None] + d.qs.te`` for y and z slices (x is the first axis).
+    The slice output has no opacity ``op``.
 
     Important
     ---------
@@ -2213,8 +2216,6 @@ class Slice(_BaseReader):
         pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)
     te : numpy.ndarray, float32
         temperature perturbation from ``d.p.te0`` [K] (see Note)
-
-    The slice output has no opacity ``op``.
 
     """
 
@@ -2758,6 +2759,7 @@ class TwoDimension(_BaseReader):
     ``d.p.ro0``, ``d.p.se0``, ``d.p.pr0``, ``d.p.te0`` (1D in x, margins excluded), as R2D2plus
     writes them; for the compressed format, pyR2D2 computes ``pr``, ``te`` and ``op`` from
     ``ro`` and ``se``. The total temperature is ``d.p.te0[:, None] + d.q2.te`` (x is the first axis).
+    All arrays have the shape ``(ix, jx)``.
 
     Important
     ---------
@@ -2791,8 +2793,6 @@ class TwoDimension(_BaseReader):
         optical depth (dimensionless), integrated vertically from the top of the box
     fr : numpy.ndarray, float32
         vertical radiative flux [erg cm^-2 s^-1], positive upward
-
-    All arrays have the shape ``(ix, jx)``.
     """
 
     def __init__(self, data):

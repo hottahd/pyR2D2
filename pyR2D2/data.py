@@ -25,6 +25,18 @@ class Data:
     """
     Class for managing R2D2 data
 
+    Notes
+    -----
+    ``help(d.qt)`` (or ``d.qt?`` in IPython) shows how to read and which variables appear.
+
+    **Output format.**
+    The format is detected automatically: when ``<datadir>/param/format.toml`` says
+    ``format = "compressed"`` (R2D2plus DEC-576) the readers below read the new files
+    with the same arguments, attribute names and array shapes, and compute ``pr``,
+    ``te``, ``op`` from ``ro``, ``se`` with ``param/eos_table.tbl`` (not stored in that
+    format). ``d.p.output_format`` is ``"legacy"`` or ``"compressed"``.
+    See :py:mod:`pyR2D2.data_io.compressed`.
+
     Attributes
     ----------
     p : pyR2D2.Parameters
@@ -65,9 +77,10 @@ class Data:
         ``d.q2.read(n)`` -> ``d.q2.ro, d.q2.tu, ...``
     ms : pyR2D2.ModelS
         Model S based stratification.  ``d.ms.read()``
-    qp, qa : pyR2D2.Previous, pyR2D2.After
-        Checkpoint before / after step n.
-        ``d.qp.read(n, n_prev)``, ``d.qa.read(n, n_aftr)``
+    qp : pyR2D2.Previous
+        Raw state just before step n (prev).  ``d.qp.read(n, n_prev)``
+    qa : pyR2D2.After
+        Raw state just after step n (aftr).  ``d.qa.read(n, n_aftr)``
     time : float
         Time at a selected step. See :meth:`pyR2D2.Data.time_read`
     qc : numpy.ndarray, float
@@ -75,17 +88,6 @@ class Data:
     sync : pyR2D2.Sync
     eos : pyR2D2.cpp_util.EOS
     yinyang : pyR2D2.cpp_util.YinYang
-
-    ``help(d.qt)`` (or ``d.qt?`` in IPython) shows how to read and which variables appear.
-
-    Output format
-    -------------
-    The format is detected automatically: when ``<datadir>/param/format.toml`` says
-    ``format = "compressed"`` (R2D2plus DEC-576) the readers above read the new files
-    with the same arguments, attribute names and array shapes, and compute ``pr``,
-    ``te``, ``op`` from ``ro``, ``se`` with ``param/eos_table.tbl`` (not stored in that
-    format). ``d.p.output_format`` is ``"legacy"`` or ``"compressed"``.
-    See :py:mod:`pyR2D2.data_io.compressed`.
     """
 
     def __init__(self, datadir, verbose=False, self_old=None):

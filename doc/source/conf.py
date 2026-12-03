@@ -132,6 +132,10 @@ automodsumm_sort = False  # ソートを無効化（ファイル順序を優先�
 
 # napoleon_include_init_with_doc = True
 napoleon_use_ivar = True
+# 「Usage」は napoleon の知らない節なので、そのままだと RST の節見出しになり、その後ろの
+# Attributes が節の中に入って「ivar ro: / vartype ro:」の生の表のまま出る (2026-12-03 に気づいた)。
+# napoleon の節として登録すると見出し (rubric) になり、Attributes は Variables の一覧になる
+napoleon_custom_sections = ['Usage']
 
 automodapi_inheritance_diagram = not IS_PREVIEW
 autosummary_generate = not IS_PREVIEW
