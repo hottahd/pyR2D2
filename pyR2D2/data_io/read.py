@@ -310,7 +310,8 @@ _REMAP_ATTRIBUTES = """
     se : numpy.ndarray, float32
         specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)
     ph : numpy.ndarray, float32
-        div B cleaning variable (not in the zarr file; ``None`` in the compressed format)
+        div B cleaning variable [G cm s^-1] (not in the zarr file; not written by default in the
+        compressed format, then ``None``)
     pr : numpy.ndarray, float32
         pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note; not in the zarr file)
     te : numpy.ndarray, float32
@@ -320,7 +321,8 @@ _REMAP_ATTRIBUTES = """
         Zero in a run without the EOS table.
 
     The arrays are attributes (``d.qf.ro``), not items of a dictionary. An attribute that was not
-    read is ``None``.
+    read is ``None``. Velocity and magnetic field have no background, so they are total values.
+    The same list in Japanese is in the R2D2plus manual (output_quantities).
 """
 
 
@@ -1394,6 +1396,8 @@ class OpticalDepth(_BaseReader):
     ``ro``, ``se``, ``pr`` and ``te`` on the tau surfaces are **total** values, not perturbations
     from the background (unlike ``d.qf``, ``d.qs`` and the other readers of the 3D box).
     tau is the gray (Rosseland) optical depth, integrated vertically from the top of the box.
+    R2D2plus writes the tau surfaces only in 3D photospheric runs with the multi-ray radiative
+    transfer; 2D runs have ``d.q2.tu`` and ``d.q2.fr`` instead.
 
     Attributes
     ----------
@@ -1402,6 +1406,8 @@ class OpticalDepth(_BaseReader):
         intensity of the vertically upward ray (mu = 1), integrated from the bottom to the top of
         the box, at the top of the box. It is one value per column, not a value on a tau surface:
         only ``rt`` has it, and ``rt01`` and ``rt001`` are zero everywhere.
+        In a run with the corona, it includes the gray emission of the corona, so it is not the
+        brightness of the photosphere; use ``fr`` then.
     ro : numpy.ndarray, float32
         density [g cm^-3] (total)
     se : numpy.ndarray, float32
@@ -1438,8 +1444,8 @@ class OpticalDepth(_BaseReader):
 
     Missing points
     --------------
-    Where a tau surface is not inside the box (it lies above the top), R2D2plus writes zero for
-    all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so
+    Where a tau surface is not inside the box (it lies above the top or below the bottom),
+    R2D2plus writes zero for all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so
     on) marks them. There ``ro``, ``se``, ``pr``, ``te``, ``vx`` ... ``bz``, ``fr`` and ``height``
     are zero. Two attributes are not zero:
 
@@ -1876,8 +1882,9 @@ class OnTheFly(_BaseReader):
     ``d.vc.se_xz, d.vc.bx_xy`` (2D cuts). ``read`` also reads ``d.vc.etm``
     (R2D2plus only; :py:meth:`read_et` reads it alone). See Attributes for the full list:
     it has the names of this run (``d.p.cl``), in the order of the files ``vl_xy``, ``vl_xz``,
-    ``vl_flux`` (and ``vl_spex`` in the Yin-Yang grid). Quantities are in CGS units
-    (magnetic field in G); a unit is given where it has been checked against R2D2plus.
+    ``vl_flux`` (and ``vl_spex`` in the Yin-Yang grid). Means ``<q>`` are arithmetic means over
+    the second horizontal axis (z, or longitude), so the arrays are (x, y); x is vertical.
+    Meanings and units follow the R2D2plus manual (output_quantities).
 
     R2D2plus の量の並び 2 (restart の ``vl_layout = 2``、DEC-671) のランは、
     ``vl_xy`` に B と電流の相関・項目別の加熱率 (``qrk`` など) が、``vl_flux`` に
@@ -2201,7 +2208,7 @@ class Slice(_BaseReader):
     se : numpy.ndarray, float32
         specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)
     ph : numpy.ndarray, float32
-        div B cleaning variable
+        div B cleaning variable [G cm s^-1]
     pr : numpy.ndarray, float32
         pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)
     te : numpy.ndarray, float32
@@ -3405,6 +3412,11 @@ class Previous(_BasePrevAftr):
     Usage
     -----
     ``d.qp.read(n, n_prev)``. Then use ``d.qp.ro, d.qp.vx, ...``.
+
+    The raw prognostic variables, written so that the radiation can be solved again afterwards:
+    ``ro, vx, vy, vz, bx, by, bz, se`` (no ``ph``, ``pr``, ``te`` or ``op``). Meanings and units are
+    those of ``d.qf`` (``ro`` and ``se`` are perturbations from the background). float64 in the
+    legacy format, float32 in the compressed format.
     """
 
     prev_aftr = "prev"
@@ -3496,6 +3508,11 @@ class After(_BasePrevAftr):
     Usage
     -----
     ``d.qa.read(n, n_aftr)``. Then use ``d.qa.ro, d.qa.vx, ...``.
+
+    The raw prognostic variables, written so that the radiation can be solved again afterwards:
+    ``ro, vx, vy, vz, bx, by, bz, se`` (no ``ph``, ``pr``, ``te`` or ``op``). Meanings and units are
+    those of ``d.qf`` (``ro`` and ``se`` are perturbations from the background). float64 in the
+    legacy format, float32 in the compressed format.
     """
 
     prev_aftr = "aftr"
