@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyR2D2 Package &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>pyR2D2 Package &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=750e77fb"></script>
+      <script src="_static/documentation_options.js?v=1dcf8374"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -290,7 +290,7 @@
 <td><p>Differentiate an array along its z axis.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="api/pyR2D2.cpp_util.eval_tau.html#pyR2D2.cpp_util.eval_tau" title="pyR2D2.cpp_util.eval_tau"><code class="xref py py-obj docutils literal notranslate"><span class="pre">eval_tau</span></code></a>(ro, se, x, eos[, i_bot])</p></td>
-<td><p>Evaluate the optical depth for given density, specific entropy, and spatial grids.</p></td>
+<td><p>Evaluate the optical depth from the top of the given grid (0 at the top cell), with log(ro * opacity) linear in x.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/pyR2D2.cpp_util.interp.html#pyR2D2.cpp_util.interp" title="pyR2D2.cpp_util.interp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">interp</span></code></a>(x, y, z, xu, yu, zu, qq)</p></td>
 <td><p>Trilinearly interpolate a three-dimensional array.</p></td>
@@ -299,7 +299,7 @@
 <td><p>Interpolate a scalar field from a spherical grid to a Cartesian grid.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/pyR2D2.cpp_util.vertical_upward_rte.html#pyR2D2.cpp_util.vertical_upward_rte" title="pyR2D2.cpp_util.vertical_upward_rte"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vertical_upward_rte</span></code></a>(ro, se, x, eos)</p></td>
-<td><p>Solve the vertical upward Radiative Transfer Equation (RTE) using the Feautrier method for given density, specific entropy, and spatial grids.</p></td>
+<td><p>Integrate the vertical upward Radiative Transfer Equation with its formal solution, with log(ro * opacity) linear in x and log(S) linear in the optical depth.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="api/pyR2D2.cpp_util.trace_field_line.html#pyR2D2.cpp_util.trace_field_line" title="pyR2D2.cpp_util.trace_field_line"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_field_line</span></code></a>(x, y, z, bx, by, bz, ...[, ...])</p></td>
 <td><p>Trace a field line through a 3D magnetic field. :param x: 1D coordinate arrays. Must be uniform (checked, with an error rather           than silent corruption). Read as float64; positions are integrated in           double as offsets from x[0], y[0], z[0], so a large absolute offset no           longer eats into the precision. :type x: numpy.ndarray :param y: 1D coordinate arrays. Must be uniform (checked, with an error rather           than silent corruption). Read as float64; positions are integrated in           double as offsets from x[0], y[0], z[0], so a large absolute offset no           longer eats into the precision. :type y: numpy.ndarray :param z: 1D coordinate arrays. Must be uniform (checked, with an error rather           than silent corruption). Read as float64; positions are integrated in           double as offsets from x[0], y[0], z[0], so a large absolute offset no           longer eats into the precision. :type z: numpy.ndarray :param bx: 3D magnetic field components. :type bx: numpy.ndarray :param by: 3D magnetic field components. :type by: numpy.ndarray :param bz: 3D magnetic field components. :type bz: numpy.ndarray :param fields: Extra 3D arrays to interpolate along the line. :type fields: dict :param x0: Starting point, in the same absolute coordinates as x, y, z. :type x0: double :param y0: Starting point, in the same absolute coordinates as x, y, z. :type y0: double :param z0: Starting point, in the same absolute coordinates as x, y, z. :type z0: double :param ds: Arc-length step. :type ds: double :param n_steps: Maximum number of points. :type n_steps: int :param sign: +1 traces along B, -1 against it. Default +1. :type sign: double, optional :param method: 'implicit_midpoint' (default) is time symmetric, so tracing back with                -ds retraces the same points to tolerance. 'explicit_midpoint' is the                pre-2026-08-23 behaviour, kept for comparison. :type method: str, optional :param max_iter: Fixed-point iterations allowed per step for the implicit scheme. :type max_iter: int, optional :param tol: Convergence tolerance, relative to ds. :type tol: double, optional.</p></td>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpticalDepth &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>OpticalDepth &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -103,103 +103,159 @@
 <p>Class for 2D data at certain optical depths</p>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">d.qt.read(n)</span></code> reads the tau = 1, 0.1, 0.01 surfaces at step <code class="docutils literal notranslate"><span class="pre">n</span></code>.
-Then use <code class="docutils literal notranslate"><span class="pre">d.qt.rt,</span> <span class="pre">d.qt.he,</span> <span class="pre">d.qt.fr,</span> <span class="pre">d.qt.ro,</span> <span class="pre">...</span></code> for tau = 1,
-<code class="docutils literal notranslate"><span class="pre">d.qt.rt01</span></code> for tau = 0.1 and <code class="docutils literal notranslate"><span class="pre">d.qt.rt001</span></code> for tau = 0.01 (see Attributes).</p>
+<p><code class="docutils literal notranslate"><span class="pre">d.qt.read(n)</span></code> reads the tau = 1, 0.1, 0.01 surfaces at step <code class="docutils literal notranslate"><span class="pre">n</span></code> (the number <code class="docutils literal notranslate"><span class="pre">nd_tau</span></code>).
+Then use <code class="docutils literal notranslate"><span class="pre">d.qt.ro,</span> <span class="pre">d.qt.te,</span> <span class="pre">d.qt.vx,</span> <span class="pre">d.qt.he,</span> <span class="pre">d.qt.fr,</span> <span class="pre">...</span></code> for tau = 1,
+<code class="docutils literal notranslate"><span class="pre">d.qt.ro01,</span> <span class="pre">d.qt.te01,</span> <span class="pre">...</span></code> for tau = 0.1 and <code class="docutils literal notranslate"><span class="pre">d.qt.ro001,</span> <span class="pre">d.qt.te001,</span> <span class="pre">...</span></code> for tau = 0.01
+(see Attributes). The emergent intensity is <code class="docutils literal notranslate"><span class="pre">d.qt.rt</span></code> only (see <code class="docutils literal notranslate"><span class="pre">rt</span></code> below).
+The time of the step is <code class="docutils literal notranslate"><span class="pre">d.time_read(n,</span> <span class="pre">tau=True)</span></code>.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>pyR2D2.Data class can access this class as <code class="code docutils literal notranslate"><span class="pre">pyR2D2.Data.qt</span></code></p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">ro</span></code>, <code class="docutils literal notranslate"><span class="pre">se</span></code>, <code class="docutils literal notranslate"><span class="pre">pr</span></code> and <code class="docutils literal notranslate"><span class="pre">te</span></code> on the tau surfaces are <strong>total</strong> values, not perturbations
+from the background (unlike <code class="docutils literal notranslate"><span class="pre">d.qf</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qs</span></code> and the other readers of the 3D box).
+tau is the gray (Rosseland) optical depth, integrated vertically from the top of the box.
+R2D2plus writes the tau surfaces only in 3D photospheric runs with the multi-ray radiative
+transfer; 2D runs have <code class="docutils literal notranslate"><span class="pre">d.q2.tu</span></code> and <code class="docutils literal notranslate"><span class="pre">d.q2.fr</span></code> instead.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">ivar rt<span class="colon">:</span></dt>
-<dd class="field-odd"><p>raditive intensity</p>
+<dd class="field-odd"><p>emergent radiative intensity [erg cm^-2 s^-1 sr^-1]: the frequency-integrated (gray)
+intensity of the vertically upward ray (mu = 1), integrated from the bottom to the top of
+the box, at the top of the box. It is one value per column, not a value on a tau surface:
+only <code class="docutils literal notranslate"><span class="pre">rt</span></code> has it, and <code class="docutils literal notranslate"><span class="pre">rt01</span></code> and <code class="docutils literal notranslate"><span class="pre">rt001</span></code> are zero everywhere.
+In a run with the corona, it includes the gray emission of the corona, so it is not the
+brightness of the photosphere; use <code class="docutils literal notranslate"><span class="pre">fr</span></code> then.</p>
 </dd>
 <dt class="field-even">vartype rt<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar ro<span class="colon">:</span></dt>
-<dd class="field-odd"><p>density</p>
+<dd class="field-odd"><p>density [g cm^-3] (total)</p>
 </dd>
 <dt class="field-even">vartype ro<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar se<span class="colon">:</span></dt>
-<dd class="field-odd"><p>specific entropy</p>
+<dd class="field-odd"><p>specific entropy [erg g^-1 K^-1] (total)</p>
 </dd>
 <dt class="field-even">vartype se<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar pr<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pressure (not included in zarr file)</p>
+<dd class="field-odd"><p>pressure [dyn cm^-2] (total; not included in zarr file)</p>
 </dd>
 <dt class="field-even">vartype pr<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar te<span class="colon">:</span></dt>
-<dd class="field-odd"><p>temperature (not included in zarr file)</p>
+<dd class="field-odd"><p>temperature [K] (total; not included in zarr file)</p>
 </dd>
 <dt class="field-even">vartype te<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x velocity</p>
+<dd class="field-odd"><p>x velocity [cm s^-1]. x is the vertical (radial) direction.</p>
 </dd>
 <dt class="field-even">vartype vx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y velocity</p>
+<dd class="field-odd"><p>y velocity [cm s^-1]</p>
 </dd>
 <dt class="field-even">vartype vy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z velocity</p>
+<dd class="field-odd"><p>z velocity [cm s^-1]</p>
 </dd>
 <dt class="field-even">vartype vz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar bx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x magnetic field</p>
+<dd class="field-odd"><p>x (vertical) magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype bx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar by<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y magnetic field</p>
+<dd class="field-odd"><p>y magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype by<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar bz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z magnetic field</p>
+<dd class="field-odd"><p>z magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype bz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar he<span class="colon">:</span></dt>
-<dd class="field-odd"><p>height of the optical depth</p>
+<dd class="field-odd"><p>radius of the tau surface from the center of the star [cm], i.e. <code class="docutils literal notranslate"><span class="pre">rstar</span> <span class="pre">+</span> <span class="pre">height</span></code>
+(not the height above the photosphere). float64 in the compressed format, float32 in
+the legacy format.</p>
 </dd>
 <dt class="field-even">vartype he<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray</p>
+</dd>
+<dt class="field-odd">ivar height<span class="colon">:</span></dt>
+<dd class="field-odd"><p>height of the tau surface from <code class="docutils literal notranslate"><span class="pre">d.p.rstar</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">-</span> <span class="pre">rstar</span></code> [cm]
+(compressed format only)</p>
+</dd>
+<dt class="field-even">vartype height<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar fr<span class="colon">:</span></dt>
-<dd class="field-odd"><p>radiative flux at the optical depth</p>
+<dd class="field-odd"><p>vertical radiative flux at the tau surface [erg cm^-2 s^-1], positive upward (net flux)</p>
 </dd>
 <dt class="field-even">vartype fr<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
+<dt class="field-odd">ivar Each attribute above except <code class="docutils literal notranslate"><span class="pre">rt</span></code> has three arrays of the shape <code class="docutils literal notranslate"><span class="pre">(jx,</span> <span class="pre">kx)</span></code>, at the optical<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar depths 1, 0.1 and 0.01<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">vartype depths 1, 0.1 and 0.01<span class="colon">:</span></dt>
+<dd class="field-odd"><p>for example <code class="docutils literal notranslate"><span class="pre">te</span></code>, <code class="docutils literal notranslate"><span class="pre">te01</span></code> and <code class="docutils literal notranslate"><span class="pre">te001</span></code>, or <code class="docutils literal notranslate"><span class="pre">height</span></code>,</p>
+</dd>
+<dt class="field-even">ivar <code class="docutils literal notranslate"><span class="pre">height01</span></code> and <code class="docutils literal notranslate"><span class="pre">height001</span></code>.<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar Missing points<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar ————–<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar Where a tau surface is not inside the box (it lies above the top or below the bottom),<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar R2D2plus writes zero for all quantities of that tau. Find these points with the density<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">vartype R2D2plus writes zero for all quantities of that tau. Find these points with the density<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">d.qt.ro001</span> <span class="pre">==</span> <span class="pre">0</span></code> (and so</p>
+</dd>
+<dt class="field-even">ivar on) marks them. There <code class="docutils literal notranslate"><span class="pre">ro</span></code>, <code class="docutils literal notranslate"><span class="pre">se</span></code>, <code class="docutils literal notranslate"><span class="pre">pr</span></code>, <code class="docutils literal notranslate"><span class="pre">te</span></code>, <code class="docutils literal notranslate"><span class="pre">vx</span></code> … <code class="docutils literal notranslate"><span class="pre">bz</span></code>, <code class="docutils literal notranslate"><span class="pre">fr</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar are zero. Two attributes are not zero<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar - <code class="docutils literal notranslate"><span class="pre">he</span></code>, <code class="docutils literal notranslate"><span class="pre">he01</span></code>, <code class="docutils literal notranslate"><span class="pre">he001</span></code> are <code class="docutils literal notranslate"><span class="pre">rstar</span></code> there in the compressed format, because pyR2D2<span class="colon">:</span></dt>
+<dd class="field-even"><p>adds <code class="docutils literal notranslate"><span class="pre">rstar</span></code> to the written <code class="docutils literal notranslate"><span class="pre">height</span></code> (zero). It is not a surface at the height 0; mask
+with <code class="docutils literal notranslate"><span class="pre">ro*</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>. (In the legacy format the file has the radius itself, and <code class="docutils literal notranslate"><span class="pre">he*</span></code> is zero.)</p>
+</dd>
+<dt class="field-odd">ivar - <code class="docutils literal notranslate"><span class="pre">rt</span></code> has its normal value, as it does not belong to a tau surface.<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar R2D2plus の多群輻射輸送 (m_in &gt; 13 のファイル) では、群別の射出強度が<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar rt1, rt2, … という属性で読める (rt と同じく箱の上端の値で、面ごとの値ではない。<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar rt1_01 などは 0)。rt は群の和。<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar R2D2plus の新出力形式 (<code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">=</span> <span class="pre">&quot;compressed&quot;</span></code>) では、pr, te は tau 面の<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar ro, se (全量) から計算した値、he は <code class="docutils literal notranslate"><span class="pre">rstar</span> <span class="pre">+</span> <span class="pre">height</span></code> (倍精度の半径)。書かれた<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">-</span> <span class="pre">rstar</span></code> [cm] は height, height01, height001 で読める。<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>Each attibutes have three values at optical depths 1, 0.1, and 0.01
-These correspond to, for example, rt, rt01, and rt001</p>
-<p>R2D2plus の多群輻射輸送 (m_in &gt; 13 のファイル) では、群別の射出強度が
-rt1, rt2, … という属性で読める (rt と同じく tau = 1 の面のみ)。</p>
-<p>R2D2plus の新出力形式 (<code class="docutils literal notranslate"><span class="pre">format</span> <span class="pre">=</span> <span class="pre">&quot;compressed&quot;</span></code>) では、pr, te は tau 面の
-ro, se から計算した値、he は <code class="docutils literal notranslate"><span class="pre">rstar</span> <span class="pre">+</span> <span class="pre">height</span></code> (倍精度の半径)。書かれた
-<code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">-</span> <span class="pre">rstar</span></code> [cm] は height, height01, height001 で読める。</p>
-</div>
 <p class="rubric">Attributes Summary</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -272,7 +328,7 @@ ro, se から計算した値、he は <code class="docutils literal notranslate"
 <dt class="sig sig-object py" id="pyR2D2.OpticalDepth.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">zarr_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keys</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#OpticalDepth.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.OpticalDepth.read" title="Link to this definition"></a></dt>
 <dd><p>Reads 2D data at certain optical depths.
-The data is stored in self.qt dictionary.
+The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.qt.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qt.ro01</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qt.ro001</span></code>, …
 In this version the selected optical depth is 1, 0.1, and 0.01</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -281,7 +337,13 @@ In this version the selected optical depth is 1, 0.1, and 0.01</p>
 <li><p><strong>zarr_flag</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Whether to read from zarr file, by default False</p></li>
 <li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Whether to print verbose output, by default False</p></li>
 <li><p><strong>keys</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>, </em><em>optional</em>) – List of values to read. If ‘all’, all values are read. By default ‘all’.
-It works only when zarr_flag is True. If zarr_flag is False, all values are read regardless of keys.</p></li>
+It works only when the data come from zarr (<code class="docutils literal notranslate"><span class="pre">zarr_flag=True</span></code>, or no binary file for <code class="docutils literal notranslate"><span class="pre">n</span></code>).
+The binary file (<code class="docutils literal notranslate"><span class="pre">qq.dac.*</span></code> or, in the compressed format, <code class="docutils literal notranslate"><span class="pre">qq.c.*</span></code>) is always read
+whole. With zarr, attributes not in <code class="docutils literal notranslate"><span class="pre">keys</span></code> keep the
+values of the previous read. <code class="docutils literal notranslate"><span class="pre">pr</span></code> and <code class="docutils literal notranslate"><span class="pre">te</span></code> of a run in the compressed format are not
+in the zarr; they are made from <code class="docutils literal notranslate"><span class="pre">ro</span></code> and <code class="docutils literal notranslate"><span class="pre">se</span></code> (read for this).
+<code class="docutils literal notranslate"><span class="pre">d.qt.read(n,</span> <span class="pre">[&quot;te&quot;])</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">d.qt.read(n,</span> <span class="pre">keys=[&quot;te&quot;])</span></code>, as in
+<code class="docutils literal notranslate"><span class="pre">d.qf.read(n,</span> <span class="pre">keys)</span></code> (before 2026-11-11 the list went to <code class="docutils literal notranslate"><span class="pre">zarr_flag</span></code>).</p></li>
 <li><p><strong>j0</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Starting index for the j dimension, by default None</p></li>
 <li><p><strong>j1</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Ending index + 1 for the j dimension, by default None</p></li>
 <li><p><strong>k0</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>optional</em>) – Starting index for the k dimension, by default None</p></li>

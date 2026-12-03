@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>Data &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -118,16 +118,18 @@
 <code class="docutils literal notranslate"><span class="pre">d.qr.read(n,</span> <span class="pre">keys,</span> <span class="pre">x0=...,</span> <span class="pre">x1=...,</span> <span class="pre">...)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.qr.ro,</span> <span class="pre">...</span></code></p></li>
 <li><p><strong>qt</strong> (<a class="reference internal" href="pyR2D2.OpticalDepth.html#pyR2D2.OpticalDepth" title="pyR2D2.OpticalDepth"><em>pyR2D2.OpticalDepth</em></a>) – 2D data on optical-depth surfaces (tau = 1, 0.1, 0.01).
 <code class="docutils literal notranslate"><span class="pre">d.qt.read(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.qt.rt,</span> <span class="pre">he,</span> <span class="pre">fr,</span> <span class="pre">ro,</span> <span class="pre">se,</span> <span class="pre">vx,</span> <span class="pre">...</span></code>
-(<code class="docutils literal notranslate"><span class="pre">rt</span></code> at tau=1, <code class="docutils literal notranslate"><span class="pre">rt01</span></code> at 0.1, <code class="docutils literal notranslate"><span class="pre">rt001</span></code> at 0.01; multigroup <code class="docutils literal notranslate"><span class="pre">rt1,</span> <span class="pre">rt2,</span> <span class="pre">...</span></code>)</p></li>
+(<code class="docutils literal notranslate"><span class="pre">ro</span></code> at tau=1, <code class="docutils literal notranslate"><span class="pre">ro01</span></code> at 0.1, <code class="docutils literal notranslate"><span class="pre">ro001</span></code> at 0.01, and so on; the emergent intensity
+is <code class="docutils literal notranslate"><span class="pre">rt</span></code> only, <code class="docutils literal notranslate"><span class="pre">rt01</span></code> and <code class="docutils literal notranslate"><span class="pre">rt001</span></code> are zero; multigroup <code class="docutils literal notranslate"><span class="pre">rt1,</span> <span class="pre">rt2,</span> <span class="pre">...</span></code>).
+<code class="docutils literal notranslate"><span class="pre">ro,</span> <span class="pre">se,</span> <span class="pre">pr,</span> <span class="pre">te</span></code> are total values here, perturbations in the other readers.</p></li>
 <li><p><strong>vc</strong> (<a class="reference internal" href="pyR2D2.OnTheFly.html#pyR2D2.OnTheFly" title="pyR2D2.OnTheFly"><em>pyR2D2.OnTheFly</em></a>) – On-the-fly means, RMS, correlations and xy/xz cuts (<code class="docutils literal notranslate"><span class="pre">remap/vl</span></code>).
 <code class="docutils literal notranslate"><span class="pre">d.vc.read(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.vc.rom,</span> <span class="pre">sem,</span> <span class="pre">serms,</span> <span class="pre">se_xz,</span> <span class="pre">bx_xy,</span> <span class="pre">...</span></code>
 (<code class="docutils literal notranslate"><span class="pre">n</span></code> は <code class="docutils literal notranslate"><span class="pre">nd_vl</span></code> の番号。出力の間隔が 4 つでないランでは <code class="docutils literal notranslate"><span class="pre">nd</span></code> と同じ);
-<code class="docutils literal notranslate"><span class="pre">d.vc.read_et(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.vc.etm</span></code> (R2D2plus only)</p></li>
+<code class="docutils literal notranslate"><span class="pre">d.vc.etm</span></code> (R2D2plus only) は <code class="docutils literal notranslate"><span class="pre">read</span></code> が一緒に読む</p></li>
 <li><p><strong>qs</strong> (<a class="reference internal" href="pyR2D2.Slice.html#pyR2D2.Slice" title="pyR2D2.Slice"><em>pyR2D2.Slice</em></a>) – 2D slice output (<code class="docutils literal notranslate"><span class="pre">slice/</span></code>).
 <code class="docutils literal notranslate"><span class="pre">d.qs.read(n_slice,</span> <span class="pre">direc,</span> <span class="pre">n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.qs.ro,</span> <span class="pre">vx,</span> <span class="pre">...,</span> <span class="pre">pr,</span> <span class="pre">te</span></code>
 (<code class="docutils literal notranslate"><span class="pre">n</span></code> は <code class="docutils literal notranslate"><span class="pre">nd_slice</span></code> の番号。出力の間隔が 4 つでないランでは <code class="docutils literal notranslate"><span class="pre">nd_tau</span></code> と同じ)</p></li>
-<li><p><strong>q2</strong> (<a class="reference internal" href="pyR2D2.TwoDimension.html#pyR2D2.TwoDimension" title="pyR2D2.TwoDimension"><em>pyR2D2.TwoDimension</em></a>) – Full data of a 2D run (dict access).
-<code class="docutils literal notranslate"><span class="pre">d.q2.read(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.q2['ro'],</span> <span class="pre">d.q2['tu'],</span> <span class="pre">...</span></code></p></li>
+<li><p><strong>q2</strong> (<a class="reference internal" href="pyR2D2.TwoDimension.html#pyR2D2.TwoDimension" title="pyR2D2.TwoDimension"><em>pyR2D2.TwoDimension</em></a>) – Full data of a 2D run (2D runs only).
+<code class="docutils literal notranslate"><span class="pre">d.q2.read(n)</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">d.q2.ro,</span> <span class="pre">d.q2.tu,</span> <span class="pre">...</span></code></p></li>
 <li><p><strong>ms</strong> (<a class="reference internal" href="pyR2D2.ModelS.html#pyR2D2.ModelS" title="pyR2D2.ModelS"><em>pyR2D2.ModelS</em></a>) – Model S based stratification.  <code class="docutils literal notranslate"><span class="pre">d.ms.read()</span></code></p></li>
 <li><p><strong>qa</strong> (<em>qp</em><em>,</em>) – Checkpoint before / after step n.
 <code class="docutils literal notranslate"><span class="pre">d.qp.read(n,</span> <span class="pre">n_prev)</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qa.read(n,</span> <span class="pre">n_aftr)</span></code></p></li>
@@ -152,10 +154,10 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pyR2D2.Data.qc_read" title="pyR2D2.Data.qc_read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qc_read</span></code></a>(n[, end_step])</p></td>
-<td><p>Reads 3D full data for checkpoint The data is stored in self.qc dictionary</p></td>
+<td><p>Reads 3D full data for checkpoint The data is stored in <code class="docutils literal notranslate"><span class="pre">d.qc</span></code>, an array of the shape <code class="docutils literal notranslate"><span class="pre">(ixg,</span> <span class="pre">jxg,</span> <span class="pre">kxg,</span> <span class="pre">mtype)</span></code> (margins included)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#pyR2D2.Data.time_read" title="pyR2D2.Data.time_read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_read</span></code></a>(n[, tau, verbose, use_zip, kind])</p></td>
-<td><p>Reads time at a selected time step The data is stored in self.t</p></td>
+<td><p>Reads time at a selected time step [s] The time is returned and also stored in <code class="docutils literal notranslate"><span class="pre">d.time</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pyR2D2.Data.zip_time" title="pyR2D2.Data.zip_time"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip_time</span></code></a>([remove_original])</p></td>
 <td><p>Archive datadir/time into datadir/time.zip.</p></td>
@@ -167,7 +169,7 @@
 <dt class="sig sig-object py" id="pyR2D2.Data.qc_read">
 <span class="sig-name descname"><span class="pre">qc_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data.html#Data.qc_read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.Data.qc_read" title="Link to this definition"></a></dt>
 <dd><p>Reads 3D full data for checkpoint
-The data is stored in self.qc dictionary</p>
+The data is stored in <code class="docutils literal notranslate"><span class="pre">d.qc</span></code>, an array of the shape <code class="docutils literal notranslate"><span class="pre">(ixg,</span> <span class="pre">jxg,</span> <span class="pre">kxg,</span> <span class="pre">mtype)</span></code> (margins included)</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -181,14 +183,14 @@ The data is stored in self.qc dictionary</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pyR2D2.Data.time_read">
 <span class="sig-name descname"><span class="pre">time_read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_zip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data.html#Data.time_read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.Data.time_read" title="Link to this definition"></a></dt>
-<dd><p>Reads time at a selected time step
-The data is stored in self.t</p>
+<dd><p>Reads time at a selected time step [s]
+The time is returned and also stored in <code class="docutils literal notranslate"><span class="pre">d.time</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – selected time step for data</p></li>
 <li><p><strong>tau</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – if True time for optical depth (high cadence). Same as <code class="docutils literal notranslate"><span class="pre">kind=&quot;tau&quot;</span></code></p></li>
-<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – if True, print a message indicating that the time variable has been stored in self.time</p></li>
+<li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – if True, print a message indicating that the time has been stored in <code class="docutils literal notranslate"><span class="pre">d.time</span></code></p></li>
 <li><p><strong>use_zip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – if True, read time from time.zip instead of the original files
 if False, read from the original file if it exists; otherwise, fall back to time.zip.</p></li>
 <li><p><strong>kind</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;mhd&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;qq&quot;</span></code>, 3D, number <code class="docutils literal notranslate"><span class="pre">nd</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;vl&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nd_vl</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;tau&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nd_tau</span></code>)
@@ -198,7 +200,7 @@ or <code class="docutils literal notranslate"><span class="pre">&quot;slice&quot
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>time</strong> – time at a selected time step</p>
+<dd class="field-even"><p><strong>time</strong> – time at a selected time step [s]</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a></p>

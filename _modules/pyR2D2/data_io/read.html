@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pyR2D2.data_io.read &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>pyR2D2.data_io.read &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
@@ -14,7 +14,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../../../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -76,8 +76,10 @@
              
   <h1>Source code for pyR2D2.data_io.read</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span><span class="p">,</span> <span class="n">as_completed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -187,8 +189,6 @@
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">qq</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">]:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_add_docstring</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_allocate_remap_qq</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ijk</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -363,36 +363,44 @@
                 <span class="n">out</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">remap</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="s2">"ro"</span><span class="p">],</span> <span class="n">out</span><span class="p">[</span><span class="s2">"se"</span><span class="p">],</span> <span class="n">iz</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">out</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">}</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_add_docstring</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">docstring</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    Attributes</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    ----------</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    ro: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        density</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    vx: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        x velocity</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    vy: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        y velocity</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    vz: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        z velocity</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    bx: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        x magnetic field</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    by: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        y magnetic field</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    bz: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        z magnetic field</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    se: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        specific entropy</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    ph: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        div B cleaning variable (not included in zarr file)</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    pr: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        pressure (not included in zarr file)</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    te: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        temperature (not included in zarr file)</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"    op: numpy.ndarray, float</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"        opacity (not included in zarr file)</span><span class="se">\n</span><span class="s2">"</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">+</span> <span class="n">docstring</span>
+<span class="c1"># Attributes of the readers of remap/qq (d.qf, d.qr, d.qx, d.qz, d.qm). Appended to the class</span>
+<span class="c1"># docstrings below, so help() and the manual show them (before 2026-12-03 they were added only</span>
+<span class="c1"># after a read from zarr, and once more at every such read).</span>
+<span class="n">_REMAP_ATTRIBUTES</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">    Attributes</span>
+<span class="s2">    ----------</span>
+<span class="s2">    ro : numpy.ndarray, float32</span>
+<span class="s2">        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)</span>
+<span class="s2">    vx : numpy.ndarray, float32</span>
+<span class="s2">        x velocity [cm s^-1]. x is the vertical (radial) direction.</span>
+<span class="s2">    vy : numpy.ndarray, float32</span>
+<span class="s2">        y velocity [cm s^-1]</span>
+<span class="s2">    vz : numpy.ndarray, float32</span>
+<span class="s2">        z velocity [cm s^-1]</span>
+<span class="s2">    bx : numpy.ndarray, float32</span>
+<span class="s2">        x (vertical) magnetic field [G]</span>
+<span class="s2">    by : numpy.ndarray, float32</span>
+<span class="s2">        y magnetic field [G]</span>
+<span class="s2">    bz : numpy.ndarray, float32</span>
+<span class="s2">        z magnetic field [G]</span>
+<span class="s2">    se : numpy.ndarray, float32</span>
+<span class="s2">        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)</span>
+<span class="s2">    ph : numpy.ndarray, float32</span>
+<span class="s2">        div B cleaning variable [G cm s^-1] (not in the zarr file; not written by default in the</span>
+<span class="s2">        compressed format, then ``None``)</span>
+<span class="s2">    pr : numpy.ndarray, float32</span>
+<span class="s2">        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note; not in the zarr file)</span>
+<span class="s2">    te : numpy.ndarray, float32</span>
+<span class="s2">        temperature perturbation from ``d.p.te0`` [K] (see Note; not in the zarr file)</span>
+<span class="s2">    op : numpy.ndarray, float32</span>
+<span class="s2">        opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).</span>
+<span class="s2">        Zero in a run without the EOS table.</span>
+
+<span class="s2">    The arrays are attributes (``d.qf.ro``), not items of a dictionary. An attribute that was not</span>
+<span class="s2">    read is ``None``. Velocity and magnetic field have no background, so they are total values.</span>
+<span class="s2">    The same list in Japanese is in the R2D2plus manual (output_quantities).</span>
+<span class="s2">"""</span>
 
 
 <div class="viewcode-block" id="XSelect">
@@ -437,7 +445,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        xs : float</span>
-<span class="sd">            A selected height for data</span>
+<span class="sd">            A selected x (height, [cm]) for data; the nearest grid is read</span>
 <span class="sd">        n : int</span>
 <span class="sd">            A selected time step for data</span>
 <span class="sd">        keys : str, list, or tuple</span>
@@ -586,13 +594,13 @@
 <a class="viewcode-back" href="../../../api/pyR2D2.ZSelect.html#pyR2D2.ZSelect.read">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">zs</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Reads 2D slice data at constant z</span>
-<span class="sd">        The data is stored in self.qz dictionary</span>
+<span class="sd">        Reads 2D selected data at a certain z (all variables).</span>
+<span class="sd">        The data are stored as attributes: ``d.qz.ro``, ``d.qz.vx``, ...</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        zs : float</span>
-<span class="sd">            A selected z for data</span>
+<span class="sd">            A selected z for data; the nearest grid is read</span>
 <span class="sd">        n : int</span>
 <span class="sd">            A selected time step for data</span>
 
@@ -693,8 +701,10 @@
 <a class="viewcode-back" href="../../../api/pyR2D2.MPIRegion.html#pyR2D2.MPIRegion.read">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ixrt</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Reads 3D data at a selected a MPI process in x-direction.</span>
-<span class="sd">        corrensponding to ixr-th region in remap coordinate</span>
+<span class="sd">        Reads 3D data of a selected MPI process in the x direction,</span>
+<span class="sd">        corresponding to the ixrt-th region in the remap coordinate.</span>
+<span class="sd">        The data are stored as attributes: ``d.qm.ro``, ``d.qm.vx``, ...;</span>
+<span class="sd">        ``d.qm.i_ixrt`` are the x indices of the region.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -797,7 +807,7 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reads 3D full data</span>
-<span class="sd">        The data is stored in self.qq dictionary</span>
+<span class="sd">        The data are stored as attributes: ``d.qf.ro``, ``d.qf.vx``, ...</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -810,6 +820,7 @@
 <span class="sd">                - "vx", "vy", "vz": velocities</span>
 <span class="sd">                - "bx", "by", "bz": magnetic fields</span>
 <span class="sd">                - "se": entropy</span>
+<span class="sd">                - "pr": pressure (not included in zarr file)</span>
 <span class="sd">                - "ph": div B cleaning (not included in zarr file)</span>
 <span class="sd">                - "te": temperature (not included in zarr file)</span>
 <span class="sd">                - "op": Opacity (not included in zarr file)</span>
@@ -1269,6 +1280,8 @@
 <span class="sd">    -----</span>
 <span class="sd">    ``d.qr.read(n, keys, x0=..., x1=..., y0=..., y1=..., z0=..., z1=...)`` reads only the</span>
 <span class="sd">    sub-volume at step ``n``. Then use ``d.qr.ro, ...`` (see Attributes).</span>
+<span class="sd">    The coordinates of the sub-volume are ``d.qr.info["x"]``, ``d.qr.info["y"]`` and ``d.qr.info["z"]``;</span>
+<span class="sd">    ``d.qr.x`` and so on are those of the whole domain.</span>
 
 <span class="sd">    Note</span>
 <span class="sd">    ----</span>
@@ -1301,7 +1314,7 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reads 3D restricted-area data</span>
-<span class="sd">        The data is stored in self.qr dictionary</span>
+<span class="sd">        The data are stored as attributes: ``d.qr.ro``, ``d.qr.vx``, ...</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1478,6 +1491,12 @@
 
 
 
+<span class="k">for</span> <span class="n">_cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">XSelect</span><span class="p">,</span> <span class="n">ZSelect</span><span class="p">,</span> <span class="n">MPIRegion</span><span class="p">,</span> <span class="n">FullData</span><span class="p">,</span> <span class="n">RestrictedData</span><span class="p">):</span>
+    <span class="c1"># cleandoc: Python 3.13 からは __doc__ の字下げが取れている。どの版でも同じ形にそろえる</span>
+    <span class="n">_cls</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">cleandoc</span><span class="p">(</span><span class="n">_cls</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">_REMAP_ATTRIBUTES</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">_cls</span>
+
+
 <div class="viewcode-block" id="OpticalDepth">
 <a class="viewcode-back" href="../../../api/pyR2D2.OpticalDepth.html#pyR2D2.OpticalDepth">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OpticalDepth</span><span class="p">(</span><span class="n">_BaseReader</span><span class="p">):</span>
@@ -1486,53 +1505,85 @@
 
 <span class="sd">    Usage</span>
 <span class="sd">    -----</span>
-<span class="sd">    ``d.qt.read(n)`` reads the tau = 1, 0.1, 0.01 surfaces at step ``n``.</span>
-<span class="sd">    Then use ``d.qt.rt, d.qt.he, d.qt.fr, d.qt.ro, ...`` for tau = 1,</span>
-<span class="sd">    ``d.qt.rt01`` for tau = 0.1 and ``d.qt.rt001`` for tau = 0.01 (see Attributes).</span>
+<span class="sd">    ``d.qt.read(n)`` reads the tau = 1, 0.1, 0.01 surfaces at step ``n`` (the number ``nd_tau``).</span>
+<span class="sd">    Then use ``d.qt.ro, d.qt.te, d.qt.vx, d.qt.he, d.qt.fr, ...`` for tau = 1,</span>
+<span class="sd">    ``d.qt.ro01, d.qt.te01, ...`` for tau = 0.1 and ``d.qt.ro001, d.qt.te001, ...`` for tau = 0.01</span>
+<span class="sd">    (see Attributes). The emergent intensity is ``d.qt.rt`` only (see ``rt`` below).</span>
+<span class="sd">    The time of the step is ``d.time_read(n, tau=True)``.</span>
 
 <span class="sd">    Important</span>
 <span class="sd">    ---------</span>
 <span class="sd">    pyR2D2.Data class can access this class as :code:`pyR2D2.Data.qt`</span>
 
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    ``ro``, ``se``, ``pr`` and ``te`` on the tau surfaces are **total** values, not perturbations</span>
+<span class="sd">    from the background (unlike ``d.qf``, ``d.qs`` and the other readers of the 3D box).</span>
+<span class="sd">    tau is the gray (Rosseland) optical depth, integrated vertically from the top of the box.</span>
+<span class="sd">    R2D2plus writes the tau surfaces only in 3D photospheric runs with the multi-ray radiative</span>
+<span class="sd">    transfer; 2D runs have ``d.q2.tu`` and ``d.q2.fr`` instead.</span>
+
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
-<span class="sd">    rt : numpy.ndarray, float</span>
-<span class="sd">        raditive intensity</span>
-<span class="sd">    ro : numpy.ndarray, float</span>
-<span class="sd">        density</span>
-<span class="sd">    se : numpy.ndarray, float</span>
-<span class="sd">        specific entropy</span>
-<span class="sd">    pr : numpy.ndarray, float</span>
-<span class="sd">        pressure (not included in zarr file)</span>
-<span class="sd">    te : numpy.ndarray, float</span>
-<span class="sd">        temperature (not included in zarr file)</span>
-<span class="sd">    vx : numpy.ndarray, float</span>
-<span class="sd">        x velocity</span>
-<span class="sd">    vy : numpy.ndarray, float</span>
-<span class="sd">        y velocity</span>
-<span class="sd">    vz : numpy.ndarray, float</span>
-<span class="sd">        z velocity</span>
-<span class="sd">    bx : numpy.ndarray, float</span>
-<span class="sd">        x magnetic field</span>
-<span class="sd">    by : numpy.ndarray, float</span>
-<span class="sd">        y magnetic field</span>
-<span class="sd">    bz : numpy.ndarray, float</span>
-<span class="sd">        z magnetic field</span>
-<span class="sd">    he : numpy.ndarray, float</span>
-<span class="sd">        height of the optical depth</span>
-<span class="sd">    fr : numpy.ndarray, float</span>
-<span class="sd">        radiative flux at the optical depth</span>
+<span class="sd">    rt : numpy.ndarray, float32</span>
+<span class="sd">        emergent radiative intensity [erg cm^-2 s^-1 sr^-1]: the frequency-integrated (gray)</span>
+<span class="sd">        intensity of the vertically upward ray (mu = 1), integrated from the bottom to the top of</span>
+<span class="sd">        the box, at the top of the box. It is one value per column, not a value on a tau surface:</span>
+<span class="sd">        only ``rt`` has it, and ``rt01`` and ``rt001`` are zero everywhere.</span>
+<span class="sd">        In a run with the corona, it includes the gray emission of the corona, so it is not the</span>
+<span class="sd">        brightness of the photosphere; use ``fr`` then.</span>
+<span class="sd">    ro : numpy.ndarray, float32</span>
+<span class="sd">        density [g cm^-3] (total)</span>
+<span class="sd">    se : numpy.ndarray, float32</span>
+<span class="sd">        specific entropy [erg g^-1 K^-1] (total)</span>
+<span class="sd">    pr : numpy.ndarray, float32</span>
+<span class="sd">        pressure [dyn cm^-2] (total; not included in zarr file)</span>
+<span class="sd">    te : numpy.ndarray, float32</span>
+<span class="sd">        temperature [K] (total; not included in zarr file)</span>
+<span class="sd">    vx : numpy.ndarray, float32</span>
+<span class="sd">        x velocity [cm s^-1]. x is the vertical (radial) direction.</span>
+<span class="sd">    vy : numpy.ndarray, float32</span>
+<span class="sd">        y velocity [cm s^-1]</span>
+<span class="sd">    vz : numpy.ndarray, float32</span>
+<span class="sd">        z velocity [cm s^-1]</span>
+<span class="sd">    bx : numpy.ndarray, float32</span>
+<span class="sd">        x (vertical) magnetic field [G]</span>
+<span class="sd">    by : numpy.ndarray, float32</span>
+<span class="sd">        y magnetic field [G]</span>
+<span class="sd">    bz : numpy.ndarray, float32</span>
+<span class="sd">        z magnetic field [G]</span>
+<span class="sd">    he : numpy.ndarray</span>
+<span class="sd">        radius of the tau surface from the center of the star [cm], i.e. ``rstar + height``</span>
+<span class="sd">        (not the height above the photosphere). float64 in the compressed format, float32 in</span>
+<span class="sd">        the legacy format.</span>
+<span class="sd">    height : numpy.ndarray, float32</span>
+<span class="sd">        height of the tau surface from ``d.p.rstar``, ``r - rstar`` [cm]</span>
+<span class="sd">        (compressed format only)</span>
+<span class="sd">    fr : numpy.ndarray, float32</span>
+<span class="sd">        vertical radiative flux at the tau surface [erg cm^-2 s^-1], positive upward (net flux)</span>
 
-<span class="sd">    Important</span>
-<span class="sd">    ---------</span>
-<span class="sd">    Each attibutes have three values at optical depths 1, 0.1, and 0.01</span>
-<span class="sd">    These correspond to, for example, rt, rt01, and rt001</span>
+<span class="sd">    Each attribute above except ``rt`` has three arrays of the shape ``(jx, kx)``, at the optical</span>
+<span class="sd">    depths 1, 0.1 and 0.01: for example ``te``, ``te01`` and ``te001``, or ``height``,</span>
+<span class="sd">    ``height01`` and ``height001``.</span>
+
+<span class="sd">    Missing points</span>
+<span class="sd">    --------------</span>
+<span class="sd">    Where a tau surface is not inside the box (it lies above the top or below the bottom),</span>
+<span class="sd">    R2D2plus writes zero for all quantities of that tau. Find these points with the density: ``d.qt.ro001 == 0`` (and so</span>
+<span class="sd">    on) marks them. There ``ro``, ``se``, ``pr``, ``te``, ``vx`` ... ``bz``, ``fr`` and ``height``</span>
+<span class="sd">    are zero. Two attributes are not zero:</span>
+
+<span class="sd">    - ``he``, ``he01``, ``he001`` are ``rstar`` there in the compressed format, because pyR2D2</span>
+<span class="sd">      adds ``rstar`` to the written ``height`` (zero). It is not a surface at the height 0; mask</span>
+<span class="sd">      with ``ro* &gt; 0``. (In the legacy format the file has the radius itself, and ``he*`` is zero.)</span>
+<span class="sd">    - ``rt`` has its normal value, as it does not belong to a tau surface.</span>
 
 <span class="sd">    R2D2plus の多群輻射輸送 (m_in &gt; 13 のファイル) では、群別の射出強度が</span>
-<span class="sd">    rt1, rt2, ... という属性で読める (rt と同じく tau = 1 の面のみ)。</span>
+<span class="sd">    rt1, rt2, ... という属性で読める (rt と同じく箱の上端の値で、面ごとの値ではない。</span>
+<span class="sd">    rt1_01 などは 0)。rt は群の和。</span>
 
 <span class="sd">    R2D2plus の新出力形式 (``format = "compressed"``) では、pr, te は tau 面の</span>
-<span class="sd">    ro, se から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた</span>
+<span class="sd">    ro, se (全量) から計算した値、he は ``rstar + height`` (倍精度の半径)。書かれた</span>
 <span class="sd">    ``r - rstar`` [cm] は height, height01, height001 で読める。</span>
 
 <span class="sd">    """</span>
@@ -1677,7 +1728,7 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reads 2D data at certain optical depths.</span>
-<span class="sd">        The data is stored in self.qt dictionary.</span>
+<span class="sd">        The data are stored as attributes: ``d.qt.ro``, ``d.qt.ro01``, ``d.qt.ro001``, ...</span>
 <span class="sd">        In this version the selected optical depth is 1, 0.1, and 0.01</span>
 
 <span class="sd">        Parameters</span>
@@ -1690,7 +1741,13 @@
 <span class="sd">            Whether to print verbose output, by default False</span>
 <span class="sd">        keys : str or list or tuple, optional</span>
 <span class="sd">            List of values to read. If 'all', all values are read. By default 'all'.</span>
-<span class="sd">            It works only when zarr_flag is True. If zarr_flag is False, all values are read regardless of keys.</span>
+<span class="sd">            It works only when the data come from zarr (``zarr_flag=True``, or no binary file for ``n``).</span>
+<span class="sd">            The binary file (``qq.dac.*`` or, in the compressed format, ``qq.c.*``) is always read</span>
+<span class="sd">            whole. With zarr, attributes not in ``keys`` keep the</span>
+<span class="sd">            values of the previous read. ``pr`` and ``te`` of a run in the compressed format are not</span>
+<span class="sd">            in the zarr; they are made from ``ro`` and ``se`` (read for this).</span>
+<span class="sd">            ``d.qt.read(n, ["te"])`` is the same as ``d.qt.read(n, keys=["te"])``, as in</span>
+<span class="sd">            ``d.qf.read(n, keys)`` (before 2026-11-11 the list went to ``zarr_flag``).</span>
 <span class="sd">        j0 : int, optional</span>
 <span class="sd">            Starting index for the j dimension, by default None</span>
 <span class="sd">        j1 : int, optional</span>
@@ -1700,6 +1757,13 @@
 <span class="sd">        k1 : int, optional</span>
 <span class="sd">            Ending index + 1 for the k dimension, by default None</span>
 <span class="sd">        """</span>
+
+        <span class="c1"># d.qf.read(n, keys) と同じく 2 番目に keys を書いた呼び方 (以前は zarr_flag に入り、</span>
+        <span class="c1"># keys は "all" のまま zarr を読んでいた)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">zarr_flag</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">keys</span> <span class="o">!=</span> <span class="s2">"all"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"keys given twice: as the second argument and as keys="</span><span class="p">)</span>
+            <span class="n">keys</span><span class="p">,</span> <span class="n">zarr_flag</span> <span class="o">=</span> <span class="n">zarr_flag</span><span class="p">,</span> <span class="kc">False</span>
 
         <span class="k">if</span> <span class="n">j0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">j0</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1732,6 +1796,24 @@
             <span class="n">zarr_filepath</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_filepath_optical_depth_zarr</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">_zarr_zarrzip_exists</span><span class="p">(</span><span class="n">zarr_filepath</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no tau output at n=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> (neither the binary file nor </span><span class="si">{</span><span class="n">zarr_filepath</span><span class="si">}</span><span class="s2"> exists)"</span><span class="p">)</span>
+
+            <span class="n">want</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">names</span> <span class="o">!=</span> <span class="s2">"all"</span><span class="p">:</span>
+                <span class="c1"># 新出力形式の zarr に無い pr, te (と he) は ro, se (height) から作る</span>
+                <span class="n">have</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">pyR2D2</span><span class="o">.</span><span class="n">zarr_util</span><span class="o">.</span><span class="n">list_vars</span><span class="p">(</span><span class="n">zarr_filepath</span><span class="p">))</span>
+                <span class="n">want</span> <span class="o">=</span> <span class="n">names</span>
+                <span class="n">load_names</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+                    <span class="n">base</span><span class="p">,</span> <span class="n">tau</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"01"</span><span class="p">),</span> <span class="n">key</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"01"</span><span class="p">)):]</span>
+                    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
+                        <span class="n">load_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_compressed</span><span class="p">()</span> <span class="ow">and</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pr"</span><span class="p">,</span> <span class="s2">"te"</span><span class="p">):</span>
+                        <span class="n">load_names</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"ro"</span> <span class="o">+</span> <span class="n">tau</span><span class="p">,</span> <span class="s2">"se"</span> <span class="o">+</span> <span class="n">tau</span><span class="p">]</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_compressed</span><span class="p">()</span> <span class="ow">and</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">"he"</span> <span class="ow">and</span> <span class="s2">"height"</span> <span class="o">+</span> <span class="n">tau</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
+                        <span class="n">load_names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"height"</span> <span class="o">+</span> <span class="n">tau</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2"> is not in </span><span class="si">{</span><span class="n">zarr_filepath</span><span class="si">}</span><span class="s2"> (it has </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+                <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">load_names</span><span class="p">))</span>
 
             <span class="n">qq</span> <span class="o">=</span> <span class="n">pyR2D2</span><span class="o">.</span><span class="n">zarr_util</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
                 <span class="n">zarr_filepath</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">i0</span><span class="o">=</span><span class="n">j0</span><span class="p">,</span> <span class="n">i1</span><span class="o">=</span><span class="n">j1</span><span class="p">,</span> <span class="n">j0</span><span class="o">=</span><span class="n">k0</span><span class="p">,</span> <span class="n">j1</span><span class="o">=</span><span class="n">k1</span>
@@ -1940,10 +2022,14 @@
 
 <span class="sd">    Usage</span>
 <span class="sd">    -----</span>
-<span class="sd">    ``d.vc.read(n)`` reads all on-the-fly diagnostics at step ``n``.</span>
+<span class="sd">    ``d.vc.read(n)`` reads all on-the-fly diagnostics at step ``n`` (the number ``nd_vl``).</span>
 <span class="sd">    Then use e.g. ``d.vc.rom, d.vc.sem, d.vc.serms`` (means/RMS vs height) and</span>
-<span class="sd">    ``d.vc.se_xz, d.vc.bx_xy`` (2D cuts). ``d.vc.read_et(n)`` adds ``d.vc.etm``</span>
-<span class="sd">    (R2D2plus only). See Attributes for the full list.</span>
+<span class="sd">    ``d.vc.se_xz, d.vc.bx_xy`` (2D cuts). ``read`` also reads ``d.vc.etm``</span>
+<span class="sd">    (R2D2plus only; :py:meth:`read_et` reads it alone). See Attributes for the full list:</span>
+<span class="sd">    it has the names of this run (``d.p.cl``), in the order of the files ``vl_xy``, ``vl_xz``,</span>
+<span class="sd">    ``vl_flux`` (and ``vl_spex`` in the Yin-Yang grid). Means ``&lt;q&gt;`` are arithmetic means over</span>
+<span class="sd">    the second horizontal axis (z, or longitude), so the arrays are (x, y); x is vertical.</span>
+<span class="sd">    Meanings and units follow the R2D2plus manual (output_quantities).</span>
 
 <span class="sd">    R2D2plus の量の並び 2 (restart の ``vl_layout = 2``、DEC-671) のランは、</span>
 <span class="sd">    ``vl_xy`` に B と電流の相関・項目別の加熱率 (``qrk`` など) が、``vl_flux`` に</span>
@@ -1991,8 +2077,10 @@
 <a class="viewcode-back" href="../../../api/pyR2D2.OnTheFly.html#pyR2D2.OnTheFly.read">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Reads on the fly analysis data from fortran.</span>
-<span class="sd">        The data is stored in self.vc dictionary</span>
+<span class="sd">        Reads on-the-fly analysis data (``remap/vl``).</span>
+<span class="sd">        The data are stored as attributes: ``d.vc.rom``, ``d.vc.se_xz``, ... (names in ``d.p.cl``).</span>
+<span class="sd">        ``etm``, ``hist_te``, ``hist_ro``, ``em_x``, ``em_y`` and ``em_z`` are read as well</span>
+<span class="sd">        (``None`` when the run does not have the file).</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -2208,16 +2296,24 @@
                 <span class="n">saved_attributes</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
             <span class="n">saved_attributes</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-            <span class="n">type_name</span> <span class="o">=</span> <span class="s2">"numpy.ndarray, float"</span>
 
-            <span class="n">docstring</span> <span class="o">+=</span> <span class="n">gene_space</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">type_name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">saved_attributes</span><span class="p">:</span>
-                <span class="n">docstring</span> <span class="o">+=</span> <span class="n">gene_space</span> <span class="o">+</span> <span class="n">desc_space</span> <span class="o">+</span> <span class="n">saved_attributes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">docstring</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="c1"># 名前はランの c.dac (d.p.cl) から。read の前は属性が無いランもあるので __dict__ ではなく cl を見る</span>
+        <span class="c1"># 2 次元のランなど remap/vl の無いランには m2d_* も cl も無い</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">p</span>
+        <span class="n">m_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"m2d_xy"</span><span class="p">,</span> <span class="s2">"m2d_xz"</span><span class="p">,</span> <span class="s2">"m2d_flux"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"geometry"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"YinYang"</span><span class="p">:</span>
+            <span class="n">m_total</span> <span class="o">+=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"m2d_spex"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"cl"</span><span class="p">,</span> <span class="p">[]))[:</span><span class="n">m_total</span><span class="p">]]</span>
+        <span class="n">keys</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"etm"</span><span class="p">,</span> <span class="s2">"hist_te"</span><span class="p">,</span> <span class="s2">"hist_ro"</span><span class="p">,</span> <span class="s2">"em_x"</span><span class="p">,</span> <span class="s2">"em_y"</span><span class="p">,</span> <span class="s2">"em_z"</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">keys</span><span class="p">):</span>
+            <span class="n">docstring</span> <span class="o">+=</span> <span class="n">gene_space</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> : numpy.ndarray, float32</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="n">docstring</span> <span class="o">+=</span> <span class="n">gene_space</span> <span class="o">+</span> <span class="n">desc_space</span> <span class="o">+</span> <span class="n">saved_attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">"(no description yet)"</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">+</span> <span class="n">docstring</span></div>
+        <span class="c1"># Data を作るたびに足さない: 元の docstring に付け直す</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span>
+        <span class="k">if</span> <span class="s2">"_doc_base"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">_doc_base</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">cleandoc</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__doc__</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_doc_base</span> <span class="o">+</span> <span class="n">docstring</span></div>
 
 
     <span class="c1">##############################</span>
@@ -2249,28 +2345,30 @@
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
-<span class="sd">    ro : numpy.ndarray, float</span>
-<span class="sd">        density</span>
-<span class="sd">    vx : numpy.ndarray, float</span>
-<span class="sd">        x velocity</span>
-<span class="sd">    vy : numpy.ndarray, float</span>
-<span class="sd">        y velocity</span>
-<span class="sd">    vz : numpy.ndarray, float</span>
-<span class="sd">        z velocity</span>
-<span class="sd">    bx : numpy.ndarray, float</span>
-<span class="sd">        x magnetic field</span>
-<span class="sd">    by : numpy.ndarray, float</span>
-<span class="sd">        y magnetic field</span>
-<span class="sd">    bz : numpy.ndarray, float</span>
-<span class="sd">        z magnetic field</span>
-<span class="sd">    se : numpy.ndarray, float</span>
-<span class="sd">        specific entropy</span>
-<span class="sd">    ph : numpy.ndarray, float</span>
-<span class="sd">        div B cleaning variable</span>
-<span class="sd">    pr : numpy.ndarray, float</span>
-<span class="sd">        pressure perturbation (see Note)</span>
-<span class="sd">    te : numpy.ndarray, float</span>
-<span class="sd">        temperature perturbation (see Note)</span>
+<span class="sd">    ro : numpy.ndarray, float32</span>
+<span class="sd">        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)</span>
+<span class="sd">    vx : numpy.ndarray, float32</span>
+<span class="sd">        x velocity [cm s^-1]. x is the vertical (radial) direction.</span>
+<span class="sd">    vy : numpy.ndarray, float32</span>
+<span class="sd">        y velocity [cm s^-1]</span>
+<span class="sd">    vz : numpy.ndarray, float32</span>
+<span class="sd">        z velocity [cm s^-1]</span>
+<span class="sd">    bx : numpy.ndarray, float32</span>
+<span class="sd">        x (vertical) magnetic field [G]</span>
+<span class="sd">    by : numpy.ndarray, float32</span>
+<span class="sd">        y magnetic field [G]</span>
+<span class="sd">    bz : numpy.ndarray, float32</span>
+<span class="sd">        z magnetic field [G]</span>
+<span class="sd">    se : numpy.ndarray, float32</span>
+<span class="sd">        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)</span>
+<span class="sd">    ph : numpy.ndarray, float32</span>
+<span class="sd">        div B cleaning variable [G cm s^-1]</span>
+<span class="sd">    pr : numpy.ndarray, float32</span>
+<span class="sd">        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)</span>
+<span class="sd">    te : numpy.ndarray, float32</span>
+<span class="sd">        temperature perturbation from ``d.p.te0`` [K] (see Note)</span>
+
+<span class="sd">    The slice output has no opacity ``op``.</span>
 
 <span class="sd">    """</span>
 
@@ -2384,7 +2482,7 @@
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reads 2D data of slice.</span>
-<span class="sd">        The data is stored in self.ql dictionary</span>
+<span class="sd">        The data are stored as attributes: ``d.qs.ro``, ``d.qs.vx``, ...</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -2829,8 +2927,50 @@
 <span class="sd">    Usage</span>
 <span class="sd">    -----</span>
 <span class="sd">    ``d.q2.read(n)`` reads the full data of a 2D run at step ``n``.</span>
-<span class="sd">    Access by key: ``d.q2['ro'], d.q2['se'], d.q2['tu'], ...``</span>
-<span class="sd">    (``ro, vx, vy, vz, bx, by, bz, se, pr, te, op, tu`` ...).</span>
+<span class="sd">    Then use ``d.q2.ro, d.q2.se, d.q2.tu, ...`` (see Attributes).</span>
+<span class="sd">    This reader is for 2D runs only; a 3D run has no such file (use ``d.qf``).</span>
+
+<span class="sd">    Note</span>
+<span class="sd">    ----</span>
+<span class="sd">    In R2D2plus runs, ``ro``, ``se``, ``pr`` and ``te`` are perturbations from the background</span>
+<span class="sd">    ``d.p.ro0``, ``d.p.se0``, ``d.p.pr0``, ``d.p.te0`` (1D in x, margins excluded), as R2D2plus</span>
+<span class="sd">    writes them; for the compressed format, pyR2D2 computes ``pr``, ``te`` and ``op`` from</span>
+<span class="sd">    ``ro`` and ``se``. The total temperature is ``d.p.te0[:, None] + d.q2.te`` (x is the first axis).</span>
+
+<span class="sd">    Important</span>
+<span class="sd">    ---------</span>
+<span class="sd">    pyR2D2.Data class can access this class as :code:`pyR2D2.Data.q2`</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ro : numpy.ndarray, float32</span>
+<span class="sd">        density perturbation from ``d.p.ro0`` [g cm^-3] (see Note)</span>
+<span class="sd">    vx : numpy.ndarray, float32</span>
+<span class="sd">        x velocity [cm s^-1]. x is the vertical (radial) direction.</span>
+<span class="sd">    vy : numpy.ndarray, float32</span>
+<span class="sd">        y velocity [cm s^-1]</span>
+<span class="sd">    vz : numpy.ndarray, float32</span>
+<span class="sd">        z velocity [cm s^-1]</span>
+<span class="sd">    bx : numpy.ndarray, float32</span>
+<span class="sd">        x (vertical) magnetic field [G]</span>
+<span class="sd">    by : numpy.ndarray, float32</span>
+<span class="sd">        y magnetic field [G]</span>
+<span class="sd">    bz : numpy.ndarray, float32</span>
+<span class="sd">        z magnetic field [G]</span>
+<span class="sd">    se : numpy.ndarray, float32</span>
+<span class="sd">        specific entropy perturbation from ``d.p.se0`` [erg g^-1 K^-1] (see Note)</span>
+<span class="sd">    pr : numpy.ndarray, float32</span>
+<span class="sd">        pressure perturbation from ``d.p.pr0`` [dyn cm^-2] (see Note)</span>
+<span class="sd">    te : numpy.ndarray, float32</span>
+<span class="sd">        temperature perturbation from ``d.p.te0`` [K] (see Note)</span>
+<span class="sd">    op : numpy.ndarray, float32</span>
+<span class="sd">        opacity kappa [cm^2 g^-1], the total value (not a perturbation)</span>
+<span class="sd">    tu : numpy.ndarray, float32</span>
+<span class="sd">        optical depth (dimensionless), integrated vertically from the top of the box</span>
+<span class="sd">    fr : numpy.ndarray, float32</span>
+<span class="sd">        vertical radiative flux [erg cm^-2 s^-1], positive upward</span>
+
+<span class="sd">    All arrays have the shape ``(ix, jx)``.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="TwoDimension.__init__">
@@ -2862,7 +3002,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reads full data of 2D calculation</span>
-<span class="sd">        The data is stored in self.q2 dictionary</span>
+<span class="sd">        The data are stored as attributes: ``d.q2.ro``, ``d.q2.tu``, ...</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -3466,6 +3606,11 @@
 <span class="sd">    Usage</span>
 <span class="sd">    -----</span>
 <span class="sd">    ``d.qp.read(n, n_prev)``. Then use ``d.qp.ro, d.qp.vx, ...``.</span>
+
+<span class="sd">    The raw prognostic variables, written so that the radiation can be solved again afterwards:</span>
+<span class="sd">    ``ro, vx, vy, vz, bx, by, bz, se`` (no ``ph``, ``pr``, ``te`` or ``op``). Meanings and units are</span>
+<span class="sd">    those of ``d.qf`` (``ro`` and ``se`` are perturbations from the background). float64 in the</span>
+<span class="sd">    legacy format, float32 in the compressed format.</span>
 <span class="sd">    """</span>
 
     <span class="n">prev_aftr</span> <span class="o">=</span> <span class="s2">"prev"</span>
@@ -3480,6 +3625,8 @@
 <span class="sd">            A selected time step for data</span>
 <span class="sd">        n_prev : int</span>
 <span class="sd">            A selected previous time step for data</span>
+<span class="sd">        zarr_flag : bool</span>
+<span class="sd">            If True, read from zarr format instead of binary format</span>
 <span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_read</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n_prev</span><span class="p">,</span> <span class="n">zarr_flag</span><span class="o">=</span><span class="n">zarr_flag</span><span class="p">)</span>
@@ -3555,6 +3702,11 @@
 <span class="sd">    Usage</span>
 <span class="sd">    -----</span>
 <span class="sd">    ``d.qa.read(n, n_aftr)``. Then use ``d.qa.ro, d.qa.vx, ...``.</span>
+
+<span class="sd">    The raw prognostic variables, written so that the radiation can be solved again afterwards:</span>
+<span class="sd">    ``ro, vx, vy, vz, bx, by, bz, se`` (no ``ph``, ``pr``, ``te`` or ``op``). Meanings and units are</span>
+<span class="sd">    those of ``d.qf`` (``ro`` and ``se`` are perturbations from the background). float64 in the</span>
+<span class="sd">    legacy format, float32 in the compressed format.</span>
 <span class="sd">    """</span>
 
     <span class="n">prev_aftr</span> <span class="o">=</span> <span class="s2">"aftr"</span>
@@ -3569,6 +3721,8 @@
 <span class="sd">            A selected time step for data</span>
 <span class="sd">        n_aftr : int</span>
 <span class="sd">            A selected after time step for data</span>
+<span class="sd">        zarr_flag : bool</span>
+<span class="sd">            If True, read from zarr format instead of binary format</span>
 <span class="sd">        """</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_read</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n_aftr</span><span class="p">,</span> <span class="n">zarr_flag</span><span class="o">=</span><span class="n">zarr_flag</span><span class="p">)</span>

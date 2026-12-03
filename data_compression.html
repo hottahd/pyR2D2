@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>データ圧縮 &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>データ圧縮 &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=750e77fb"></script>
+      <script src="_static/documentation_options.js?v=1dcf8374"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -233,7 +233,8 @@ r2d2plus-pack<span class="w"> </span>...<span class="w"> </span>--steps<span cla
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">data/restart/&lt;slot&gt;.tar</span></code>: restart を slot ごとに tar にする。中のファイルの名前・種類・大きさが元と一致することを確かめる。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">data/time.zip</span></code>: <code class="docutils literal notranslate"><span class="pre">data/time</span></code> を zip にする。全メンバーの CRC (<code class="docutils literal notranslate"><span class="pre">testzip</span></code>) と、名前・大きさが元と一致することを確かめる。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rest.tar</span></code>: 残り全部を tar にする。<code class="docutils literal notranslate"><span class="pre">data/param/source</span></code> と <code class="docutils literal notranslate"><span class="pre">bin</span></code> も入れる(ランの記録なので)。入れないのは restart・time と、3D・slice・tau の元のファイルと zip である。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rest.tar</span></code>: 残り全部を tar にする。入れないのは restart・time と、3D・slice・tau の元のファイルと zip、次の <code class="docutils literal notranslate"><span class="pre">rest_private.tar</span></code> に分けるものである。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rest_private.tar</span></code>: ソースとバイナリ(<code class="docutils literal notranslate"><span class="pre">data/param/source</span></code>・<code class="docutils literal notranslate"><span class="pre">bin</span></code>、<code class="docutils literal notranslate"><span class="pre">conversion/fortran_source</span></code>、<code class="docutils literal notranslate"><span class="pre">.cpp</span></code>・<code class="docutils literal notranslate"><span class="pre">.F90</span></code> など、実行ファイル)を権限 600 で tar にする。データはグループで読めてよいが、ソースは読ませない(2026-11-05)。Gfarm へ送った後も <code class="docutils literal notranslate"><span class="pre">gfls</span> <span class="pre">-l</span></code> で 600 を確かめ、違えば <code class="docutils literal notranslate"><span class="pre">gfchmod</span> <span class="pre">600</span></code> する。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">archive_report.toml</span></code>: 照合の結果と、ランから直接送る zip の一覧を書く。restart は slot ごとに、中身の一覧(名前・種類・大きさ)と tar の SHA-256 も書く(<code class="docutils literal notranslate"><span class="pre">r2d2plus-restore</span></code> が使う)。zip はステップごとに取り出せるよう、そのままの形で送る。</p></li>
 <li><p>走っているラン(status が <code class="docutils literal notranslate"><span class="pre">running</span></code>)と、zip の無いステップの元のファイルが残っているランは止める(rest.tar から漏れるので、先に <code class="docutils literal notranslate"><span class="pre">r2d2plus-pack</span></code> を流す)。</p></li>
 </ul>
@@ -386,7 +387,7 @@ r2d2plus-restore<span class="w"> </span>/vol0600/data/hp200137/u10094/R2D2plus/r
 <span class="c1"># R2D2plus 側: [boundary.params] bottom.vz = "file", bottom.vz_file = "bottom_vz.z"</span>
 </pre></div>
 </div>
-<p>最終更新日：Nov 02, 2026</p>
+<p>最終更新日：Dec 03, 2026</p>
 </section>
 </section>
 </section>

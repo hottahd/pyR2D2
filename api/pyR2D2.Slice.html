@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slice &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>Slice &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -120,71 +120,73 @@ and <code class="docutils literal notranslate"><span class="pre">d.p.te0[:,</spa
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">ivar ro<span class="colon">:</span></dt>
-<dd class="field-odd"><p>density</p>
+<dd class="field-odd"><p>density perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code> [g cm^-3] (see Note)</p>
 </dd>
 <dt class="field-even">vartype ro<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x velocity</p>
+<dd class="field-odd"><p>x velocity [cm s^-1]. x is the vertical (radial) direction.</p>
 </dd>
 <dt class="field-even">vartype vx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vy<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y velocity</p>
+<dd class="field-odd"><p>y velocity [cm s^-1]</p>
 </dd>
 <dt class="field-even">vartype vy<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar vz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z velocity</p>
+<dd class="field-odd"><p>z velocity [cm s^-1]</p>
 </dd>
 <dt class="field-even">vartype vz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar bx<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x magnetic field</p>
+<dd class="field-odd"><p>x (vertical) magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype bx<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar by<span class="colon">:</span></dt>
-<dd class="field-odd"><p>y magnetic field</p>
+<dd class="field-odd"><p>y magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype by<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar bz<span class="colon">:</span></dt>
-<dd class="field-odd"><p>z magnetic field</p>
+<dd class="field-odd"><p>z magnetic field [G]</p>
 </dd>
 <dt class="field-even">vartype bz<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar se<span class="colon">:</span></dt>
-<dd class="field-odd"><p>specific entropy</p>
+<dd class="field-odd"><p>specific entropy perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code> [erg g^-1 K^-1] (see Note)</p>
 </dd>
 <dt class="field-even">vartype se<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar ph<span class="colon">:</span></dt>
-<dd class="field-odd"><p>div B cleaning variable</p>
+<dd class="field-odd"><p>div B cleaning variable [G cm s^-1]</p>
 </dd>
 <dt class="field-even">vartype ph<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar pr<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pressure perturbation (see Note)</p>
+<dd class="field-odd"><p>pressure perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code> [dyn cm^-2] (see Note)</p>
 </dd>
 <dt class="field-even">vartype pr<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
 <dt class="field-odd">ivar te<span class="colon">:</span></dt>
-<dd class="field-odd"><p>temperature perturbation (see Note)</p>
+<dd class="field-odd"><p>temperature perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> [K] (see Note)</p>
 </dd>
 <dt class="field-even">vartype te<span class="colon">:</span></dt>
-<dd class="field-even"><p>numpy.ndarray, float</p>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
 </dd>
+<dt class="field-odd">ivar The slice output has no opacity <code class="docutils literal notranslate"><span class="pre">op</span></code>.<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <p class="rubric">Attributes Summary</p>
 <table class="autosummary longtable docutils align-default">
@@ -261,7 +263,7 @@ and <code class="docutils literal notranslate"><span class="pre">d.p.te0[:,</spa
 <dt class="sig sig-object py" id="pyR2D2.Slice.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_slice</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zarr_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#Slice.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.Slice.read" title="Link to this definition"></a></dt>
 <dd><p>Reads 2D data of slice.
-The data is stored in self.ql dictionary</p>
+The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.qs.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qs.vx</span></code>, …</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

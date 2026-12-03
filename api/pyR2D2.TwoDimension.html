@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TwoDimension &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>TwoDimension &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -104,13 +104,106 @@
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">d.q2.read(n)</span></code> reads the full data of a 2D run at step <code class="docutils literal notranslate"><span class="pre">n</span></code>.
-Access by key: <code class="docutils literal notranslate"><span class="pre">d.q2['ro'],</span> <span class="pre">d.q2['se'],</span> <span class="pre">d.q2['tu'],</span> <span class="pre">...</span></code>
-(<code class="docutils literal notranslate"><span class="pre">ro,</span> <span class="pre">vx,</span> <span class="pre">vy,</span> <span class="pre">vz,</span> <span class="pre">bx,</span> <span class="pre">by,</span> <span class="pre">bz,</span> <span class="pre">se,</span> <span class="pre">pr,</span> <span class="pre">te,</span> <span class="pre">op,</span> <span class="pre">tu</span></code> …).</p>
+Then use <code class="docutils literal notranslate"><span class="pre">d.q2.ro,</span> <span class="pre">d.q2.se,</span> <span class="pre">d.q2.tu,</span> <span class="pre">...</span></code> (see Attributes).
+This reader is for 2D runs only; a 3D run has no such file (use <code class="docutils literal notranslate"><span class="pre">d.qf</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In R2D2plus runs, <code class="docutils literal notranslate"><span class="pre">ro</span></code>, <code class="docutils literal notranslate"><span class="pre">se</span></code>, <code class="docutils literal notranslate"><span class="pre">pr</span></code> and <code class="docutils literal notranslate"><span class="pre">te</span></code> are perturbations from the background
+<code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code>, <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code>, <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code>, <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> (1D in x, margins excluded), as R2D2plus
+writes them; for the compressed format, pyR2D2 computes <code class="docutils literal notranslate"><span class="pre">pr</span></code>, <code class="docutils literal notranslate"><span class="pre">te</span></code> and <code class="docutils literal notranslate"><span class="pre">op</span></code> from
+<code class="docutils literal notranslate"><span class="pre">ro</span></code> and <code class="docutils literal notranslate"><span class="pre">se</span></code>. The total temperature is <code class="docutils literal notranslate"><span class="pre">d.p.te0[:,</span> <span class="pre">None]</span> <span class="pre">+</span> <span class="pre">d.q2.te</span></code> (x is the first axis).</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>pyR2D2.Data class can access this class as <code class="code docutils literal notranslate"><span class="pre">pyR2D2.Data.q2</span></code></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">ivar ro<span class="colon">:</span></dt>
+<dd class="field-odd"><p>density perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code> [g cm^-3] (see Note)</p>
+</dd>
+<dt class="field-even">vartype ro<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vx<span class="colon">:</span></dt>
+<dd class="field-odd"><p>x velocity [cm s^-1]. x is the vertical (radial) direction.</p>
+</dd>
+<dt class="field-even">vartype vx<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>y velocity [cm s^-1]</p>
+</dd>
+<dt class="field-even">vartype vy<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vz<span class="colon">:</span></dt>
+<dd class="field-odd"><p>z velocity [cm s^-1]</p>
+</dd>
+<dt class="field-even">vartype vz<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar bx<span class="colon">:</span></dt>
+<dd class="field-odd"><p>x (vertical) magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype bx<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar by<span class="colon">:</span></dt>
+<dd class="field-odd"><p>y magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype by<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar bz<span class="colon">:</span></dt>
+<dd class="field-odd"><p>z magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype bz<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar se<span class="colon">:</span></dt>
+<dd class="field-odd"><p>specific entropy perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code> [erg g^-1 K^-1] (see Note)</p>
+</dd>
+<dt class="field-even">vartype se<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar pr<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pressure perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code> [dyn cm^-2] (see Note)</p>
+</dd>
+<dt class="field-even">vartype pr<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar te<span class="colon">:</span></dt>
+<dd class="field-odd"><p>temperature perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> [K] (see Note)</p>
+</dd>
+<dt class="field-even">vartype te<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar op<span class="colon">:</span></dt>
+<dd class="field-odd"><p>opacity kappa [cm^2 g^-1], the total value (not a perturbation)</p>
+</dd>
+<dt class="field-even">vartype op<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar tu<span class="colon">:</span></dt>
+<dd class="field-odd"><p>optical depth (dimensionless), integrated vertically from the top of the box</p>
+</dd>
+<dt class="field-even">vartype tu<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar fr<span class="colon">:</span></dt>
+<dd class="field-odd"><p>vertical radiative flux [erg cm^-2 s^-1], positive upward</p>
+</dd>
+<dt class="field-even">vartype fr<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar All arrays have the shape <code class="docutils literal notranslate"><span class="pre">(ix,</span> <span class="pre">jx)</span></code>.<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
 <p class="rubric">Methods Summary</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pyR2D2.TwoDimension.read" title="pyR2D2.TwoDimension.read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read</span></code></a>(n)</p></td>
-<td><p>Reads full data of 2D calculation The data is stored in self.q2 dictionary</p></td>
+<td><p>Reads full data of 2D calculation The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.q2.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.q2.tu</span></code>, ...</p></td>
 </tr>
 </tbody>
 </table>
@@ -119,7 +212,7 @@ Access by key: <code class="docutils literal notranslate"><span class="pre">d.q2
 <dt class="sig sig-object py" id="pyR2D2.TwoDimension.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#TwoDimension.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.TwoDimension.read" title="Link to this definition"></a></dt>
 <dd><p>Reads full data of 2D calculation
-The data is stored in self.q2 dictionary</p>
+The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.q2.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.q2.tu</span></code>, …</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>n</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – A selected time step for data</p>

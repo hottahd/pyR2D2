@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FullData &mdash; pyR2D2 0.4.1.dev48 documentation</title>
+  <title>FullData &mdash; pyR2D2 0.4.1.dev82 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -15,7 +15,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=750e77fb"></script>
+      <script src="../_static/documentation_options.js?v=1dcf8374"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -116,6 +116,88 @@ The total temperature is <code class="docutils literal notranslate"><span class=
 <p class="admonition-title">Important</p>
 <p>pyR2D2.Data class can access this class as <code class="code docutils literal notranslate"><span class="pre">pyR2D2.Data.qf</span></code></p>
 </div>
+<dl class="field-list simple">
+<dt class="field-odd">ivar ro<span class="colon">:</span></dt>
+<dd class="field-odd"><p>density perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.ro0</span></code> [g cm^-3] (see Note)</p>
+</dd>
+<dt class="field-even">vartype ro<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vx<span class="colon">:</span></dt>
+<dd class="field-odd"><p>x velocity [cm s^-1]. x is the vertical (radial) direction.</p>
+</dd>
+<dt class="field-even">vartype vx<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>y velocity [cm s^-1]</p>
+</dd>
+<dt class="field-even">vartype vy<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar vz<span class="colon">:</span></dt>
+<dd class="field-odd"><p>z velocity [cm s^-1]</p>
+</dd>
+<dt class="field-even">vartype vz<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar bx<span class="colon">:</span></dt>
+<dd class="field-odd"><p>x (vertical) magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype bx<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar by<span class="colon">:</span></dt>
+<dd class="field-odd"><p>y magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype by<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar bz<span class="colon">:</span></dt>
+<dd class="field-odd"><p>z magnetic field [G]</p>
+</dd>
+<dt class="field-even">vartype bz<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar se<span class="colon">:</span></dt>
+<dd class="field-odd"><p>specific entropy perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.se0</span></code> [erg g^-1 K^-1] (see Note)</p>
+</dd>
+<dt class="field-even">vartype se<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar ph<span class="colon">:</span></dt>
+<dd class="field-odd"><p>div B cleaning variable [G cm s^-1] (not in the zarr file; not written by default in the
+compressed format, then <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p>
+</dd>
+<dt class="field-even">vartype ph<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar pr<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pressure perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.pr0</span></code> [dyn cm^-2] (see Note; not in the zarr file)</p>
+</dd>
+<dt class="field-even">vartype pr<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar te<span class="colon">:</span></dt>
+<dd class="field-odd"><p>temperature perturbation from <code class="docutils literal notranslate"><span class="pre">d.p.te0</span></code> [K] (see Note; not in the zarr file)</p>
+</dd>
+<dt class="field-even">vartype te<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar op<span class="colon">:</span></dt>
+<dd class="field-odd"><p>opacity kappa [cm^2 g^-1], the total value (not a perturbation; not in the zarr file).
+Zero in a run without the EOS table.</p>
+</dd>
+<dt class="field-even">vartype op<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray, float32</p>
+</dd>
+<dt class="field-odd">ivar The arrays are attributes (<code class="docutils literal notranslate"><span class="pre">d.qf.ro</span></code>), not items of a dictionary. An attribute that was not<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">ivar read is <code class="docutils literal notranslate"><span class="pre">None</span></code>. Velocity and magnetic field have no background, so they are total values.<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">ivar The same list in Japanese is in the R2D2plus manual (output_quantities).<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+</dl>
 <p class="rubric">Attributes Summary</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -140,7 +222,7 @@ The total temperature is <code class="docutils literal notranslate"><span class=
 <td><p>Delete the remap/qq/ file for a given time step n</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#pyR2D2.FullData.read" title="pyR2D2.FullData.read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read</span></code></a>(n[, keys, max_workers, zarr_flag, verbose])</p></td>
-<td><p>Reads 3D full data The data is stored in self.qq dictionary</p></td>
+<td><p>Reads 3D full data The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.qf.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qf.vx</span></code>, ...</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#pyR2D2.FullData.zip" title="pyR2D2.FullData.zip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zip</span></code></a>(n[, overwrite, remove_original])</p></td>
 <td><p>Compress the remap/qq/ data for a given time step n into a zip file</p></td>
@@ -219,7 +301,7 @@ The total temperature is <code class="docutils literal notranslate"><span class=
 <dt class="sig sig-object py" id="pyR2D2.FullData.read">
 <span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_workers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zarr_flag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyR2D2/data_io/read.html#FullData.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyR2D2.FullData.read" title="Link to this definition"></a></dt>
 <dd><p>Reads 3D full data
-The data is stored in self.qq dictionary</p>
+The data are stored as attributes: <code class="docutils literal notranslate"><span class="pre">d.qf.ro</span></code>, <code class="docutils literal notranslate"><span class="pre">d.qf.vx</span></code>, …</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -231,6 +313,7 @@ The data is stored in self.qq dictionary</p>
 <li><p>”vx”, “vy”, “vz”: velocities</p></li>
 <li><p>”bx”, “by”, “bz”: magnetic fields</p></li>
 <li><p>”se”: entropy</p></li>
+<li><p>”pr”: pressure (not included in zarr file)</p></li>
 <li><p>”ph”: div B cleaning (not included in zarr file)</p></li>
 <li><p>”te”: temperature (not included in zarr file)</p></li>
 <li><p>”op”: Opacity (not included in zarr file)</p></li>
